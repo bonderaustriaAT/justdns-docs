@@ -40,8 +40,8 @@ plugins:
         - de
         - en
   - i18n:
-      default_language: de
       docs_structure: suffix
+      reconfigure_material: true
       languages:
         - locale: de
           default: true
