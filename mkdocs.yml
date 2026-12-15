@@ -73,6 +73,9 @@ extra:
 nav:
   - Start: index.md
   - Erste Schritte:
+    - Installation: guides/installation.md
+    - Docker: guides/docker.md
+    - Raspberry Pi: guides/raspberry-pi.md
     - Einrichtung: guides/setup.md
     - Übersicht: guides/overview.md
     - Geräte: guides/devices.md
