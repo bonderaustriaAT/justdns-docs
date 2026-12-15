@@ -1,5 +1,6 @@
 # Scheduled reports
 
+*A German version of this guide is in [reports.de.md](reports.de.md).*
 
 The **Reports** page turns the raw [query log](query-log.md) into regular, readable
 summaries of what your network's DNS looked like over a day or a week: how many lookups

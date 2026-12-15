@@ -1,5 +1,6 @@
 # JustACME
 
+*A German version of this guide is in [justacme.de.md](justacme.de.md).*
 
 JustACME gets real certificates from **Let's Encrypt** or **ZeroSSL** and renews them by itself.
 The check runs over **DNS-01**: through your DNS provider's API, JustACME briefly sets a TXT

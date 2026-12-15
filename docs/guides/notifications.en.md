@@ -1,5 +1,6 @@
 # Notifications & alerts
 
+*A German version of this guide is in [notifications.de.md](notifications.de.md).*
 
 JustDNS can **reach out to you** when something in your network needs attention, instead
 of waiting for you to notice it in the dashboard. Turn it on, point it at a webhook, and

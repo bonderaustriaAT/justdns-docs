@@ -1,5 +1,6 @@
 # Blocked services
 
+*A German version of this guide is in [blocked-services.de.md](blocked-services.de.md).*
 
 Some things you want to block are not a single domain but a whole product — TikTok,
 YouTube, Netflix, a game store. Each of those reaches the internet over a handful of

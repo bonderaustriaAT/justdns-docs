@@ -1,5 +1,6 @@
 # Prometheus metrics
 
+*A German version of this guide is in [metrics.de.md](metrics.de.md).*
 
 JustDNS can expose its operational figures — query counts, cache and list sizes,
 DNSSEC verdicts, listener state and latency — at **`GET /metrics`** in the

@@ -1,5 +1,6 @@
 # Certificates
 
+*A German version of this guide is in [certificates.de.md](certificates.de.md).*
 
 Several JustDNS features serve TLS: the encrypted client endpoints
 [DoT and DoH](encrypted-dns.md) and the HTTPS side of the

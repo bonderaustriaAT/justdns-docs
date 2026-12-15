@@ -1,8 +1,9 @@
 # JustZone
 
+*Eine englische Fassung dieser Anleitung liegt in [justzone.md](justzone.md).*
 
 JustZone gibt dir eigene Zonen im Heimnetz, etwa `home.example` oder `home.arpa`. JustDNS
-beantwortet die Namen darin selbst. Anders als ein [DNS-Rewrite](rewrites.md), der genau
+beantwortet die Namen darin selbst. Anders als ein [DNS-Rewrite](rewrites.de.md), der genau
 einen Namen kennt, kann eine Zone mehr:
 
 | Was | Beispiel |
@@ -41,7 +42,7 @@ Unten in jeder Zone steht das Feld für einen neuen Eintrag:
   `*` für jede Subdomain, `*.apps` für jeden Namen unter `apps.home.example`. Darunter zeigt
   die Seite den vollen Namen.
 - **Ziel**: eine oder mehrere IP-Adressen (IPv4 beantwortet A, IPv6 beantwortet AAAA), dazu
-  oder stattdessen [Adressobjekte](rewrites.md) als Chips. Ein einzelner Name statt einer
+  oder stattdessen [Adressobjekte](rewrites.de.md) als Chips. Ein einzelner Name statt einer
   IP wird ein CNAME.
 - **TTL**: leer lassen für den Standard der Zone.
 - **Weiterreichen**: der Chip bei **Antwort** macht aus dem Eintrag eine Ausnahme. Die Zone
@@ -85,7 +86,7 @@ Conditional Forwarding und den Cache, aber **keine Blocklisten und keinen Respon
 Deine eigenen Einträge gelten als vertraut. Die Zeile trägt dafür die Marke **ungefiltert**.
 Das gilt auch, wenn das Ziel ein Eintrag mit Weiterreichen ist.
 
-Im [Anfrage-Protokoll](query-log.md) zeigt der Entscheidungsweg bei solchen Antworten den
+Im [Anfrage-Protokoll](query-log.de.md) zeigt der Entscheidungsweg bei solchen Antworten den
 Eintrag, etwa `JustZone: *.home.example` oder `JustZone: cloud.home.example → mein.dyndns.org`.
 
 ## Adressobjekte
@@ -97,15 +98,15 @@ Zonen mit. Ein Objekt, das eine Zone noch nutzt, lässt sich nicht löschen.
 ## Zertifikat
 
 Jeder Eintrag kann ein Zertifikat verknüpfen, genau wie ein
-[DNS-Rewrite](rewrites.md#zertifikat-verknüpfen): kein Zertifikat, ein bestehendes oder ein
+[DNS-Rewrite](rewrites.de.md#zertifikat-verknüpfen): kein Zertifikat, ein bestehendes oder ein
 neues über JustACME. Geprüft wird gegen den vollen Namen des Eintrags, bei einem `*`-Eintrag
 also gegen die Wildcard. Die Zeile zeigt den Zustand mit einem Schloss.
 
 ## Cluster und Backup
 
-Die Zonen gelten auf allen Nodes eines [Clusters](high-availability.md), jede Zone wird
+Die Zonen gelten auf allen Nodes eines [Clusters](high-availability.de.md), jede Zone wird
 einzeln synchronisiert. Sie liegen in `zones.json` im Datenverzeichnis (änderbar mit
-`JUSTDNS_ZONES_PATH`) und sind Teil des [Backups](backup.md). Ein älteres Backup ohne
+`JUSTDNS_ZONES_PATH`) und sind Teil des [Backups](backup.de.md). Ein älteres Backup ohne
 Zonen lässt die vorhandenen Zonen beim Einspielen unverändert. Beim Update ist nichts zu tun:
 ohne Datei gibt es keine Zonen.
 

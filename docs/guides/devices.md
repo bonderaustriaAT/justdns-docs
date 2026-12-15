@@ -1,15 +1,16 @@
 # Geräte
 
+*Eine englische Fassung dieser Anleitung liegt in [devices.md](devices.md).*
 
 Dein Netzwerk spricht in IP-Adressen — `192.168.20.37`, `192.168.20.41` — die auf
 einen Blick nichts sagen. Die Seite **Geräte** lässt dich diesen Adressen sprechende
 Namen geben, sodass Übersicht und Protokoll *„Wohnzimmer-TV“* statt einer Zahl
 zeigen. Ein Gerät zu benennen ist außerdem der erste Schritt, um ihm eigene
-[Filterregeln](policies.md) zu geben.
+[Filterregeln](policies.de.md) zu geben.
 
 ## Die Geräteliste
 
-Öffne **Geräte**. Zuerst kommen die [Gruppen](policies.md); darunter folgt der
+Öffne **Geräte**. Zuerst kommen die [Gruppen](policies.de.md); darunter folgt der
 Bereich **Geräte** mit dem Formular zum Hinzufügen und der zugeklappten Liste
 **Benannte & gesehene Geräte** (zum Öffnen anklicken). Die Liste enthält zwei Arten
 von Zeilen, die zuletzt gesehenen zuerst:
@@ -56,7 +57,7 @@ Namen auf — praktisch für ein Gastnetz oder ein IoT-VLAN. Hat eine einzelne A
 
 ## Bearbeiten oder entfernen
 
-- **Bearbeiten** lässt dich Adresse, Name, Art, Notiz, [Gruppe und Regeln](policies.md)
+- **Bearbeiten** lässt dich Adresse, Name, Art, Notiz, [Gruppe und Regeln](policies.de.md)
   ändern; **Aktualisieren** speichert.
 - **Entfernen** (nach der Rückfrage *Gerät löschen?*) macht aus dem Gerät wieder eine
   unbenannte Sichtung, es stoppt die Anfragen nicht, es vergisst nur den Namen,
@@ -65,10 +66,10 @@ Namen auf — praktisch für ein Gastnetz oder ein IoT-VLAN. Hat eine einzelne A
 ## Gut zu wissen
 
 - „Gerade aktiv“ heißt, eine Anfrage wurde innerhalb des **Aktiv-Fensters** gesehen,
-  das du unter [Einstellungen](settings.md) ändern kannst (Standard 5 Minuten).
+  das du unter [Einstellungen](settings.de.md) ändern kannst (Standard 5 Minuten).
 - Ein Name ist Pflicht; eine Adresse muss eine gültige IPv4- oder IPv6-Adresse oder ein
   CIDR-Bereich sein (`/0` bis `/32` für IPv4, `/0` bis `/128` für IPv6).
-- Benannte Geräte stecken in deinem [Backup](backup.md).
+- Benannte Geräte stecken in deinem [Backup](backup.de.md).
 
 ---
 
@@ -82,7 +83,7 @@ und kanonisch gespeichert (eine maskierte CIDR-Basis, eine kanonische IP), sodas
 Datei und UI genau das zurückspielen, was der Matcher nutzt. Die Zuordnung eines
 Clients zu einem Gerät nutzt Longest-Prefix, also schlägt ein exaktes `/32` jeden
 Bereich und ein `/24` schlägt ein `/16` — dieselbe Mechanik, die auch die
-[Richtlinien](policies.md) nutzen, um zu entscheiden, welche Regeln gelten. Ein
+[Richtlinien](policies.de.md) nutzen, um zu entscheiden, welche Regeln gelten. Ein
 Client, der JustDNS als IPv4-gemappte IPv6-Adresse erreicht (`::ffff:192.168.20.10`,
 üblich bei Dual-Stack-Sockets), trifft den reinen IPv4-Eintrag, und ein Eintrag in
 dieser gemappten Form trifft den IPv4-Client.

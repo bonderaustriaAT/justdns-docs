@@ -1,16 +1,17 @@
 # System & Diagnose
 
+*Eine englische Fassung dieses Leitfadens liegt daneben: [system-logs.md](system-logs.md).*
 
 Die Seite **System & Diagnose** (im Menü-Abschnitt *System*, nur für Admins)
 beantwortet eine Frage: **Wenn etwas klemmt, wo?** Sie zeigt einen laufenden Strom des
 **Diagnose-Protokolls**, also der betrieblichen Ereignisse des Servers, sodass du nur
 noch selten auf `docker logs` ausweichen musst. Ganz oben auf der Seite liegt die
-Update-Karte, beschrieben im [Leitfaden zu Updates](updates.md).
+Update-Karte, beschrieben im [Leitfaden zu Updates](updates.de.md).
 
 Das ist das **System**-Protokoll (wie es dem Server selbst geht). Es ist etwas
 anderes als das **DNS-Protokoll** (was jedes Gerät nachgeschlagen hat), das als Seite
 **Protokoll** im Abschnitt *Überblick* liegt und im
-[Leitfaden zum Protokoll](query-log.md) beschrieben ist.
+[Leitfaden zum Protokoll](query-log.de.md) beschrieben ist.
 
 ## Support-Bundle und aktuelle Probleme
 
@@ -39,7 +40,7 @@ Anonymisieren stehen in der Node-Liste statt der Adressen `node-1`, `node-2` usw
 Passwörter, Schlüssel, Tokens, der Cluster-Schlüssel, Webhook-Adressen, das
 Metrics-Token, Cookies und Passwort-Hashes werden **immer** entfernt, auch mit
 ausgeschaltetem Anonymisieren. Das Erstellen ist nur für Admins und steht im
-[Audit-Log](users-roles-mfa.md) (`support.bundle`).
+[Audit-Log](users-roles-mfa.de.md) (`support.bundle`).
 
 ### Aktuelle Probleme
 
@@ -51,7 +52,7 @@ kopieren. "Keine offenen Probleme" heißt: alles in Ordnung.
 
 Mit **Erledigt** nimmt ein Admin eine Zeile von Hand aus der Liste, etwa wenn der
 Fehler bekannt und harmlos war. Das gilt für diese Node und steht im
-[Audit-Log](users-roles-mfa.md) (`support.ack`). Tritt der Fehler danach wieder auf,
+[Audit-Log](users-roles-mfa.de.md) (`support.ack`). Tritt der Fehler danach wieder auf,
 erscheint die Zeile erneut.
 
 Fehleingaben wie ein falsches Passwort, ein falscher Zwei-Faktor-Code oder eine ungültige
@@ -85,7 +86,7 @@ Zeitleiste unter *Oberfläche* und im Bundle als `ui-errors.json`.
 ## Zustand
 
 Version, Läuft seit, DNS-Zugänge, Listen-Abgleich, Cache, aktive Geräte und geladene
-Listeneinträge stehen auf der Seite [Zustand](health.md), zusammen mit
+Listeneinträge stehen auf der Seite [Zustand](health.de.md), zusammen mit
 Container-RAM, Festplatte und Updater, im Cluster für jeden Knoten. Die Seite
 **System & Diagnose** verlinkt dorthin.
 
@@ -218,11 +219,11 @@ Diese Endpunkte versorgen die Seite:
 - `GET /api/logs/level` / `PUT /api/logs/level` – **nur Admin**. Liest oder setzt die
   Live-Ausführlichkeit (`normal`/`debug`/`trace`). Die Änderung läuft über die
   Reload-Schicht und wird nicht persistiert. Ein Setzen wird im
-  [Audit-Log](users-roles-mfa.md) festgehalten (`logs.level`).
+  [Audit-Log](users-roles-mfa.de.md) festgehalten (`logs.level`).
 - `GET /api/diag`: **nur Admin**. Liefert eine Status-Momentaufnahme (Version,
   Laufzeit, Dienste, Listen-Abgleich, Cache- und Listengrößen, aktive Geräte und die
   aktive Protokollstufe). Die Seite liest daraus die Protokollstufe; die übrigen Werte
-  zeigt [Zustand](health.md) über `GET /api/cluster/health`.
+  zeigt [Zustand](health.de.md) über `GET /api/cluster/health`.
 - `GET /api/support/status`: **nur Admin**. Aktuelle Probleme und Ereigniszahlen je
   Bereich; `GET /api/support/journal?area=&hours=&limit=` liefert die Zeitleiste.
 - `POST /api/support/problems/ack`: **nur Admin**. Ein Problem quittieren
@@ -235,7 +236,7 @@ Diese Endpunkte versorgen die Seite:
   gedrosselt je Benutzer.
 
 Die Version wird bewusst nur einem Admin (`/api/diag`) und einem Scraper mit dem
-[Metrics-Token](metrics.md) (`/metrics`) gezeigt, nie am offenen Health-Endpunkt,
+[Metrics-Token](metrics.de.md) (`/metrics`) gezeigt, nie am offenen Health-Endpunkt,
 damit ein unauthentifizierter Aufrufer den Build nicht fingerprinten kann.
 
 ### Umsetzung

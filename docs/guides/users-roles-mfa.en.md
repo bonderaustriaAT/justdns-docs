@@ -1,5 +1,6 @@
 # Users, roles & two-factor
 
+*A German version of this guide is in [users-roles-mfa.de.md](users-roles-mfa.de.md).*
 
 Besides the first administrator you can add **more accounts**, give each one a
 **role** that decides what it may change, and protect

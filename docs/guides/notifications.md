@@ -85,12 +85,12 @@ Speichern heißt „behalten, was gespeichert ist", nicht „löschen".
 Sechs Ereignisse, jedes einzeln ein- oder ausschaltbar:
 
 - **Node ausgefallen / wieder da** — eine Node in deinem
-  [Hochverfügbarkeits](high-availability.md)-Cluster antwortet ihren Peers nicht mehr.
+  [Hochverfügbarkeits](high-availability.de.md)-Cluster antwortet ihren Peers nicht mehr.
   Du bekommst eine Nachricht beim Ausfall und eine weitere bei der Rückkehr, sodass ein
   kurzer Aussetzer und ein echter Ausfall unterscheidbar sind. Standardmäßig an.
 - **Update verfügbar** — eine neue JustDNS-Version ist veröffentlicht und lässt sich über
-  die Seite [Updates](updates.md) einspielen. Standardmäßig an.
-- **Zertifikat läuft bald ab** — ein gespeichertes TLS-[Zertifikat](certificates.md)
+  die Seite [Updates](updates.de.md) einspielen. Standardmäßig an.
+- **Zertifikat läuft bald ab** — ein gespeichertes TLS-[Zertifikat](certificates.de.md)
   liegt innerhalb seiner **Vorwarnzeit** vor dem Ablauf (**Vorwarnzeit (Tage)**,
   standardmäßig 14) oder ist schon abgelaufen. Der Anstoß, rechtzeitig zu erneuern, bevor
   DoT, DoH oder der Modul-Webserver ein abgelaufenes Zertifikat ausliefern.
@@ -103,10 +103,10 @@ Sechs Ereignisse, jedes einzeln ein- oder ausschaltbar:
   standardmäßig 10). Fang großzügig an und zieh es enger, sobald du das Normalmaß deines
   Netzes kennst.
 - **Beobachtetes Land/Netz kontaktiert**: eine Antwort löste in ein Land oder Netz auf,
-  das du auf der [Weltkarte](world-map.md) als beobachtet markiert hast, global oder für
-  ein Gerät oder eine Gruppe. Braucht die [GeoIP](geoip.md)-Datenbank. Standardmäßig
+  das du auf der [Weltkarte](world-map.de.md) als beobachtet markiert hast, global oder für
+  ein Gerät oder eine Gruppe. Braucht die [GeoIP](geoip.de.md)-Datenbank. Standardmäßig
   aus; es markiert nur und blockt nichts.
-- **Phishing-Treffer**: der [Phishing-Schutz](phishing.md) hat bei einem Namen gewarnt
+- **Phishing-Treffer**: der [Phishing-Schutz](phishing.de.md) hat bei einem Namen gewarnt
   oder ihn geblockt. Diese Benachrichtigung wird auf der Seite Phishing-Schutz geschaltet
   (**Webhook-Benachrichtigung bei Treffern**), nicht in den Einstellungen, und braucht zuerst einen
   eingerichteten Webhook. Standardmäßig aus. Der Nachrichtentext ist deutsch.
@@ -172,11 +172,11 @@ Benachrichtigungen. Keine Wahl und kein gemeinsames Lock — nur eine determinis
 jede Node aus dem ohnehin vorhandenen Roster treffen kann, sodass genau eine sendet und der
 Rest es überspringt.
 
-**Die Konfiguration** reitet in den [Einstellungen](settings.md) mit, also synchronisiert
+**Die Konfiguration** reitet in den [Einstellungen](settings.de.md) mit, also synchronisiert
 sie im Cluster wie jede andere Einstellung — jede Node ist sich über Methoden, Format und
 aktive Ereignisse einig. Webhook-URLs, Telegram-Tokens und Mail-Passwörter liegen in der
 `config.json` auf dem `/data`-Volume, die wie die übrige Konfiguration
-[verschlüsselt abgelegt](secrets-at-rest.md) wird. Diese Felder sind schreibseitige
+[verschlüsselt abgelegt](secrets-at-rest.de.md) wird. Diese Felder sind schreibseitige
 Geheimnisse: `GET /api/settings` liefert sie nur einem **Administrator**, für niedrigere
 Rollen werden sie geleert, und ein **heruntergeladenes** Backup enthält sie nicht. Beim
 Einspielen eines solchen Backups bleiben die auf der Node gesetzten Geheimnisse erhalten;

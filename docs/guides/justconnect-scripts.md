@@ -1,5 +1,6 @@
 # JustConnect Scripts
 
+*Eine englische Fassung dieser Anleitung liegt in [justconnect-scripts.md](justconnect-scripts.md).*
 
 Mit Scripts kannst du Shell-Befehle auf einem oder mehreren Servern gleichzeitig ausfuehren und die
 Ergebnisse pro Host vergleichen. Die Verwaltung liegt im Tab **Scripts** auf der JustConnect-Seite.

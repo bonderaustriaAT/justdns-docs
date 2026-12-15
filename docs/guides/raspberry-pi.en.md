@@ -5,6 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # JustDNS on the Raspberry Pi
 
+*A German version of this guide is in [raspberry-pi.de.md](raspberry-pi.de.md).*
 
 JustDNS runs on the Raspberry Pi with a **64-bit operating system** (arm64). The
 image is the same as on any other server: Docker picks the matching variant by

@@ -1,5 +1,6 @@
 # Encrypted client DNS (DoT & DoH)
 
+*A German version of this guide is in [encrypted-dns.de.md](encrypted-dns.de.md).*
 
 By default your devices talk to JustDNS **in the clear** on port 53: anyone on the
 same network (or your internet provider, if the traffic leaves your house) can see

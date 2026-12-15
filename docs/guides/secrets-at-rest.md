@@ -1,11 +1,12 @@
 # Verschlüsselung im Ruhezustand
 
+*An English version of this guide is in [secrets-at-rest.md](secrets-at-rest.md).*
 
 JustDNS bewahrt einige Geheimnisse auf seinem Datenträger auf: die Kontenliste
 (Passwort-Hashes, TOTP-Secrets, Wiederherstellungscodes), die Einstellungen mit ihren
 geheimen Teilen (ein Benachrichtigungs-Webhook oder Bot-Token, das Metrics-Token, die
 Passwörter des automatischen Backups) und, falls du einen
-[Hochverfügbarkeits](high-availability.md)-Cluster nutzt, den geteilten
+[Hochverfügbarkeits](high-availability.de.md)-Cluster nutzt, den geteilten
 Sync-Schlüssel, der allein die Peer-API und ihren Zugangsdaten-Snapshot öffnet. Die
 Dateien, die sie enthalten (`auth.json`, `config.json` und `ha.json`), liegen als Ganzes
 **verschlüsselt auf der Platte**: Eine kopierte Daten-Partition, ein Backup oder ein
@@ -51,7 +52,7 @@ mit dem Dashboard ändert sich nichts.
 Das ist ein Einwegschritt. Eine **ältere** JustDNS-Version ohne Verschlüsselung im
 Ruhezustand kann die verschlüsselten Dateien nicht lesen; rolle das Image eines Knotens
 also nicht so weit zurück, ohne zugleich ein Backup von vor dem Update wiederherzustellen.
-In einem [Hochverfügbarkeits](high-availability.md)-Cluster verschlüsselt jeder Knoten
+In einem [Hochverfügbarkeits](high-availability.de.md)-Cluster verschlüsselt jeder Knoten
 seine eigenen Dateien unabhängig; dort braucht das Update keine Abstimmung.
 
 ## Ältere Installationen: `/keys` fehlt in der Compose-Datei

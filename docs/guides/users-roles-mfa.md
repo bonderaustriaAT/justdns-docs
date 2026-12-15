@@ -1,5 +1,6 @@
 # Benutzer, Rollen & Zwei-Faktor-Anmeldung
 
+*Eine englische Fassung dieser Anleitung liegt in [users-roles-mfa.md](users-roles-mfa.md).*
 
 Neben dem ersten Administrator kannst du **weitere Konten** anlegen, jedem eine **Rolle** geben, die festlegt, was es ändern
 darf, und Anmeldungen per **Zwei-Faktor-Anmeldung** absichern —
@@ -19,13 +20,13 @@ Jedes Konto hat eine von vier Rollen, von der mächtigsten zur eingeschränktest
 | **Administrator** | Alles: Benutzer und Audit-Log, Einstellungen, TLS und Zertifikate, Backups, Updates, Hochverfügbarkeit, Berichte, Benachrichtigungen, Dienste blocken, die Schutz-Pause und System & Diagnose, plus alles darunter. |
 | **Bearbeiter** | Filterinhalte ändern: Block- und Freigabelisten, DNS-Rewrites, Geräte, Gruppen, Zeitpläne und Cache leeren. Keiner der Administrator-Bereiche. |
 | **Betrachter** | Nur lesen. Sieht Übersicht, Protokoll und die Inhaltsseiten, ändert nichts. Die Administrator-Seiten sind ausgeblendet. |
-| **Portal** | Nur JustHome. Kann die [JustHome](justhome.md)-Seite nutzen, hat aber keinen Zugriff auf Dashboard, Protokoll oder Einstellungen. |
+| **Portal** | Nur JustHome. Kann die [JustHome](justhome.de.md)-Seite nutzen, hat aber keinen Zugriff auf Dashboard, Protokoll oder Einstellungen. |
 
 Eine höhere Rolle kann immer alles, was eine niedrigere kann. Auf einer Seite, die
 deine Rolle nur lesen darf, erscheint oben ein kurzer **Nur-Lese**-Hinweis, damit
 du siehst, dass eine Änderung abgelehnt würde, bevor du es versuchst. Der Server
 erzwingt jede Rolle selbst — ein ausgeblendeter Knopf ist Bequemlichkeit, nicht die
-Sperre. In einem [Cluster](high-availability.md) mit Hauptnode sind die anderen
+Sperre. In einem [Cluster](high-availability.de.md) mit Hauptnode sind die anderen
 Nodes für jede Rolle nur lesbar: Änderungen, auch am eigenen Passwort und an der Zwei-Faktor-Anmeldung, machst
 du auf der Hauptnode.
 
@@ -240,7 +241,7 @@ passiert ist. Damit beantwortest du „wer hat das wann geändert".
   `JUSTDNS_TRUST_PROXY_SETUP=true`, wenn der Proxy nur aus deinem LAN erreichbar ist.
 - Schreibende Anfragen von einer fremden Seite werden abgelehnt, sodass eine besuchte
   Webseite JustDNS nicht in deinem Namen ändern kann.
-- Konten, Zwei-Faktor-Anmeldung und API-Tokens sind Teil jedes [Backups](backup.md), das deshalb
+- Konten, Zwei-Faktor-Anmeldung und API-Tokens sind Teil jedes [Backups](backup.de.md), das deshalb
   immer verschlüsselt ist. Eine Wiederherstellung ersetzt die Kontenliste, das
   ausführende Konto bleibt erhalten, falls es im Backup fehlt.
 
@@ -249,7 +250,7 @@ passiert ist. Damit beantwortest du „wer hat das wann geändert".
 ## Für die technisch Neugierigen
 
 **Wo es liegt.** Konten liegen in `auth.json` auf dem `/data`-Volume,
-[verschlüsselt abgelegt](secrets-at-rest.md): Benutzername,
+[verschlüsselt abgelegt](secrets-at-rest.de.md): Benutzername,
 ein Argon2id-Passwort-Hash, die Rolle und – nach Einrichtung – der Zustand der Zwei-Faktor-Anmeldung (ein
 base32-TOTP-Secret, ein Bestätigt-Flag, der zuletzt angenommene Zeitschritt und
 Argon2-Hashes der ungenutzten Wiederherstellungscodes). Im Cluster folgt die

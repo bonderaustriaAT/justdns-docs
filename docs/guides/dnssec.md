@@ -1,5 +1,6 @@
 # DNSSEC-Validierung
 
+*Eine englische Fassung dieser Anleitung liegt in [dnssec.md](dnssec.md).*
 
 **DNSSEC** ist das Signatursystem, mit dem ein Resolver prüfen kann, dass eine
 DNS-Antwort wirklich aus der Zone stammt, die sie vorgibt, und unterwegs nicht
@@ -25,7 +26,7 @@ Jede aufgelöste Anfrage erhält eines von vier Ergebnissen:
   Daten nie sieht. Das ist der Fall, den man beachten sollte.
 - **Unbestimmt** — es konnte kein Ergebnis ermittelt werden, etwa weil die Vertrauenskette
   nicht auswertbar war. Beim Weiterleiten an Upstream-Server wird es nicht vergeben (siehe
-  unten), im [rekursiven Modus](recursive-dns.md) kann es vorkommen.
+  unten), im [rekursiven Modus](recursive-dns.de.md) kann es vorkommen.
 
 ## Die Seite lesen
 
@@ -51,7 +52,7 @@ leer.
 
 ## Für die technisch Neugierigen
 
-*Gilt für die Weiterleitung an Upstream-Server. Im [rekursiven Modus](recursive-dns.md)
+*Gilt für die Weiterleitung an Upstream-Server. Im [rekursiven Modus](recursive-dns.de.md)
 prüft JustDNS die Signaturkette selbst ab dem Root-Trust-Anchor; dort kann auch das
 Ergebnis **Unbestimmt** vorkommen.*
 

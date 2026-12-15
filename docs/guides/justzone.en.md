@@ -1,5 +1,6 @@
 # JustZone
 
+*A German version of this guide is in [justzone.de.md](justzone.de.md).*
 
 JustZone gives you your own zones in the home network, such as `home.example` or `home.arpa`.
 JustDNS answers the names in them itself. Unlike a [DNS rewrite](rewrites.md), which knows

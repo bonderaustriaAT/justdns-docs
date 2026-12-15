@@ -6,7 +6,7 @@ Die **JustDNS-Integration für Home Assistant** zeigt die Zahlen von JustDNS in 
 Assistant und steuert es aus Dashboards und Automationen: Anfragen und Blocks der letzten
 24 Stunden, Schutz an oder aus, Pause, Cache, Blocklisten, Updates und der Zustand jeder
 Node im Cluster. Sie spricht nur mit deiner JustDNS-Node, über einen
-[API-Token](users-roles-mfa.md#api-tokens), den du jederzeit widerrufen kannst. Keine
+[API-Token](users-roles-mfa.de.md#api-tokens), den du jederzeit widerrufen kannst. Keine
 Cloud.
 
 Die Integration liegt in einem eigenen Repository:
@@ -23,7 +23,7 @@ Dessen README listet alle Entitäten, Dienste und Optionen.
 
 Ältere JustDNS-Versionen kennen keine API-Tokens; die Einrichtung scheitert dann mit "Der
 API-Token ist falsch oder wurde widerrufen." Zuerst unter **System & Diagnose**, Karte
-**Update** aktualisieren ([JustDNS aktualisieren](updates.md)).
+**Update** aktualisieren ([JustDNS aktualisieren](updates.de.md)).
 
 ## 1. API-Token erstellen
 
@@ -76,10 +76,10 @@ der Hauptnode** eintragen.
   aufrufen. Schalter und Buttons kann jeder Home-Assistant-Benutzer drücken, der sie auf
   einem Dashboard sieht; halte sie von Dashboards fern, die Kinder oder Gäste nutzen.
 - **Audit-Log:** Änderungen aus Home Assistant stehen im
-  [Audit-Log](users-roles-mfa.md#das-audit-log-administratoren) von JustDNS unter dem
+  [Audit-Log](users-roles-mfa.de.md#das-audit-log-administratoren) von JustDNS unter dem
   Konto des Tokens.
 - **Widerrufen** unter **Konto > API-Tokens** sperrt Home Assistant sofort aus; Home
   Assistant fragt dann nach einem neuen Token.
 - **Benachrichtigungen:** Webhooks von JustDNS haben ein Feld `event` (zum Beispiel
   `node_down`, `update`), praktisch für einen Webhook-Trigger in Home Assistant
-  ([Benachrichtigungen](notifications.md)).
+  ([Benachrichtigungen](notifications.de.md)).

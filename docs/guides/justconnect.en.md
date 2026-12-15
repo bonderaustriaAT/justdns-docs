@@ -1,5 +1,6 @@
 # JustConnect
 
+*A German version of this guide is in [justconnect.de.md](justconnect.de.md).*
 
 JustConnect opens SSH sessions to the devices in your home network right in the browser. JustDNS
 builds the SSH connection itself and hands the terminal to the browser. There are no extra logins:

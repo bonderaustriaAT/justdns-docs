@@ -1,5 +1,6 @@
 # Übernahme aus Pi-hole und AdGuard Home
 
+*Eine englische Fassung dieser Anleitung liegt in [uebernahme.md](uebernahme.md).*
 
 Wer von Pi-hole oder AdGuard Home auf JustDNS wechselt, will seine Listen, Regeln und
 Gerätenamen nicht noch einmal eintippen. Die Übernahme liest die alte Installation und legt
@@ -104,12 +105,12 @@ Bereich her.
 
 | Bereich | Pi-hole v6 (API) | Pi-hole v5 (Teleporter) | Pi-hole v5 (`gravity.db`) | AdGuard (API) | AdGuard (`.yaml`) | Wo du es nachträgst |
 |---|---|---|---|---|---|---|
-| Gruppen | Name | Name | Name | nein | nein | [Richtlinien](policies.md) |
-| DNS-Rewrites und CNAME | Name | Name | nein | Name | Name | [DNS-Rewrites](rewrites.md) |
-| Lokale A-Einträge | Name | Name | nein | nein | nein | [JustZone](justzone.md) |
-| Upstream-Server | nur Zahl | nein | nein | nein | nein | [Einstellungen](settings.md) |
-| Reverse-Server | nur Zahl | nein | nein | nein | nein | [Einstellungen](settings.md) |
-| Konten der Quelle | nein | nein | nein | nein | nur Zahl | [Benutzer & Rollen](users-roles-mfa.md) |
+| Gruppen | Name | Name | Name | nein | nein | [Richtlinien](policies.de.md) |
+| DNS-Rewrites und CNAME | Name | Name | nein | Name | Name | [DNS-Rewrites](rewrites.de.md) |
+| Lokale A-Einträge | Name | Name | nein | nein | nein | [JustZone](justzone.de.md) |
+| Upstream-Server | nur Zahl | nein | nein | nein | nein | [Einstellungen](settings.de.md) |
+| Reverse-Server | nur Zahl | nein | nein | nein | nein | [Einstellungen](settings.de.md) |
+| Konten der Quelle | nein | nein | nein | nein | nur Zahl | [Benutzer & Rollen](users-roles-mfa.de.md) |
 
 „Name" heißt: der Bericht nennt die Posten einzeln, bis zu 50 je Bereich. „Nur Zahl" heißt: der
 Bericht nennt, wie viele es sind. „Nein" heißt: die Quelle gibt den Bereich auf diesem Weg
@@ -119,8 +120,8 @@ Diese Bereiche werden nirgends gelesen und darum auch nicht gemeldet:
 
 | Bereich | Warum | Wo du es nachträgst |
 |---|---|---|
-| Benutzer, Passwörter, Token | wird nie übernommen und nie gelesen | [Benutzer & Rollen](users-roles-mfa.md) |
-| DoH/DoT, Safe Search, Blockmodus, Cache | sind Einstellungen dieser Instanz | [Einstellungen](settings.md) |
+| Benutzer, Passwörter, Token | wird nie übernommen und nie gelesen | [Benutzer & Rollen](users-roles-mfa.de.md) |
+| DoH/DoT, Safe Search, Blockmodus, Cache | sind Einstellungen dieser Instanz | [Einstellungen](settings.de.md) |
 | DHCP-Server | JustDNS vergibt keine Adressen | im Router |
 | Statistik und Protokoll | gehören zur alten Instanz | nichts |
 
@@ -128,13 +129,13 @@ Diese einzelnen Posten stehen mit Grund im Bericht, Zeile für Zeile:
 
 | Posten | Warum | Wo du es nachträgst |
 |---|---|---|
-| Freie Regex-Regeln | JustDNS filtert ohne Regex-Engine | als Domain in [Listen](lists.md) nachbauen |
+| Freie Regex-Regeln | JustDNS filtert ohne Regex-Engine | als Domain in [Listen](lists.de.md) nachbauen |
 | Regeln mit einschränkenden Optionen (`$dnstype=`, `$client=`) | nicht abbildbar | je nach Fall Gerät oder Liste |
-| Geräte nur per MAC-Adresse oder ClientID | JustDNS adressiert über IP oder CIDR | [Geräte](devices.md) mit fester IP |
-| Geräte ohne Namen | ein Gerät braucht einen Namen | [Geräte](devices.md) |
-| Geräte mit mehreren Adressen in der Quelle | ein Gerät in JustDNS hat genau eine Adresse | je Adresse ein [Gerät](devices.md) |
+| Geräte nur per MAC-Adresse oder ClientID | JustDNS adressiert über IP oder CIDR | [Geräte](devices.de.md) mit fester IP |
+| Geräte ohne Namen | ein Gerät braucht einen Namen | [Geräte](devices.de.md) |
+| Geräte mit mehreren Adressen in der Quelle | ein Gerät in JustDNS hat genau eine Adresse | je Adresse ein [Gerät](devices.de.md) |
 | AdGuard-Kosmetikregeln (`##`, `#%#`, `#@#`) | blenden Teile einer Seite aus, haben mit Namensauflösung nichts zu tun | nichts, ein Werbeblocker im Browser |
-| Abo-Adressen, die auf den Knoten selbst oder ins eigene Netz zeigen | werden nicht abgerufen | Abo von Hand in [Listen](lists.md) |
+| Abo-Adressen, die auf den Knoten selbst oder ins eigene Netz zeigen | werden nicht abgerufen | Abo von Hand in [Listen](lists.de.md) |
 
 ## Nachtragen von Hand
 
@@ -144,14 +145,14 @@ Der Bericht ist die Arbeitsliste. Geh ihn von oben nach unten durch:
    Subdomains, und die trägst du als normale Blockregel ein, JustDNS trifft Subdomains von
    selbst.
 2. **Rewrites und lokale Einträge**: Name und Ziel stehen im Bericht. Einzelne Namen legst du
-   als [DNS-Rewrite](rewrites.md) an, eine ganze Zone mit Wildcard in
-   [JustZone](justzone.md).
+   als [DNS-Rewrite](rewrites.de.md) an, eine ganze Zone mit Wildcard in
+   [JustZone](justzone.de.md).
 3. **Gruppen**: Die Namen stehen im Bericht. In JustDNS baust du sie als
-   [Richtlinien pro Gerät oder Gruppe](policies.md) nach.
+   [Richtlinien pro Gerät oder Gruppe](policies.de.md) nach.
 4. **Geräte über MAC oder ohne Namen**: Gib dem Gerät im Router eine feste Adresse und trage es
-   dann unter [Geräte](devices.md) ein.
+   dann unter [Geräte](devices.de.md) ein.
 5. **Einstellungen der alten Instanz**: Upstream-Server und Blockverhalten setzt du einmal unter
-   [Einstellungen](settings.md).
+   [Einstellungen](settings.de.md).
 
 ## Wenn es klemmt
 

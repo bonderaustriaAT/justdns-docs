@@ -2,7 +2,7 @@
 
 *Die englische Fassung dieses Leitfadens steht in [privacy-trackers.md](privacy-trackers.md).*
 
-Das [Protokoll](query-log.md) beantwortet, *was* gefragt wurde. Die **Privatsphäre**-Seite
+Das [Protokoll](query-log.de.md) beantwortet, *was* gefragt wurde. Die **Privatsphäre**-Seite
 beantwortet, *wer dahintersteckt*: Sie nimmt jeden Namen, den deine Geräte aufgelöst haben,
 und ordnet ihn der **Firma** zu, die ihn betreibt. So siehst du auf einen Blick, dass ein
 Handy heute 240-mal Google kontaktiert hat, oder dass ein Smart-TV ständig mit einer
@@ -37,7 +37,7 @@ beantwortet wurde. Mit **‹ Alle Geräte** geht es zurück.
 
 Wenn du Listen bearbeiten darfst, trägt hier jede Firmenzeile einen **Für dieses
 Gerät**-Knopf: Er blockt die Firma (alle Katalog-Domains dazu) nur für dieses eine Gerät,
-indem er sie der eigenen [Geräte-Richtlinie](policies.md) hinzufügt – der Rest des
+indem er sie der eigenen [Geräte-Richtlinie](policies.de.md) hinzufügt – der Rest des
 Netzwerks bleibt unberührt.
 
 ### Eine Firma von hier aus blocken
@@ -47,20 +47,20 @@ Tippe in der Liste **meistkontaktierte Firmen** auf eine Firma, um ihre eigene A
 du Listen bearbeiten darfst (Editor oder Admin), trägt jede Ansicht einen **Blocken**-Knopf:
 
 - **Firma blocken** fügt *alle* Domains, die der Katalog zu dieser Firma kennt, zu deiner
-  [Blockliste](lists.md) hinzu – nicht nur die bisher gesehenen – damit sie ab der
+  [Blockliste](lists.de.md) hinzu – nicht nur die bisher gesehenen – damit sie ab der
   nächsten Anfrage überall geblockt ist.
 - Der kleine Knopf neben einer einzelnen Domain in der Liste *Domains* fügt nur diesen
   einen Namen hinzu.
 - **Für dieses Gerät** — öffne ein Gerät (tippe es in der Aufschlüsselung nach Geräten
   an); jede Firmenzeile trägt dann diesen Knopf. Er blockt die Firma nur für dieses
-  eine Gerät, indem er sie zur eigenen [Richtlinie](policies.md) des Geräts
+  eine Gerät, indem er sie zur eigenen [Richtlinie](policies.de.md) des Geräts
   hinzufügt — der Rest des Netzwerks bleibt unberührt. Der Knopf **Firma blocken** in
   der Firmenansicht bleibt netzweit, so wählst du die Reichweite.
 
 Das Blocken ist idempotent: Noch einmal gedrückt wird nichts doppelt hinzugefügt, und das
 Ergebnis sagt dir, wie viele Einträge neu waren. Die Einträge landen in deiner eigenen
 Blockliste (mit dem Firmennamen markiert), du kannst sie also jederzeit auf der Seite
-[Block- & Freigabelisten](lists.md) prüfen oder rückgängig machen. Das ist die einzige
+[Block- & Freigabelisten](lists.de.md) prüfen oder rückgängig machen. Das ist die einzige
 Aktion, die das Dashboard ausführt; alles andere ist nur Ansicht.
 
 ## Kategorien
@@ -77,7 +77,7 @@ Jede Firma im Katalog gehört zu einer von vier Familien, jede mit eigener Farbe
 ## Was es *nicht* zeigt
 
 - **Nur node-lokale Anfragen.** Das Dashboard zählt Anfragen, die diese Node beantwortet
-  hat. In einem [Hochverfügbarkeits-Cluster](high-availability.md) zeigt jede Node ihren
+  hat. In einem [Hochverfügbarkeits-Cluster](high-availability.de.md) zeigt jede Node ihren
   eigenen Verkehr; sie holt nichts von einer anderen Node.
 - **Nur Namen aus dem Katalog.** Eine Anfrage, die zu keiner katalogisierten Firma gehört,
   wird hier schlicht nicht gezählt – das ist kein „unbekannter Verkehr", sondern Verkehr,
@@ -86,13 +86,13 @@ Jede Firma im Katalog gehört zu einer von vier Familien, jede mit eigener Farbe
 - **Zwei Block-Reichweiten.** Der Knopf **Firma blocken** in der Firmenansicht fügt zur
   netzwerkweiten Blockliste hinzu; der **Für dieses Gerät**-Knopf in einer Geräteansicht
   blockt eine Firma nur für dieses eine Gerät, über seine
-  [Geräte-Richtlinie](policies.md). Um einen ganzen Dienst mit einem Schalter zu blocken,
-  die Seite [Dienste blocken](blocked-services.md).
+  [Geräte-Richtlinie](policies.de.md). Um einen ganzen Dienst mit einem Schalter zu blocken,
+  die Seite [Dienste blocken](blocked-services.de.md).
 
 ## Weitere Bereiche der Seite
 
 - **Wohin telefonieren deine Geräte** zeigt die Länder und Netze (ASN), in die die
-  Antworten aufgelöst wurden, auf einer Weltkarte. Siehe [Weltkarte](world-map.md).
+  Antworten aufgelöst wurden, auf einer Weltkarte. Siehe [Weltkarte](world-map.de.md).
 - **Privatsphäre-Modul.** Ist das optionale Privatsphäre-Modul eingeschaltet
   (Module, Übersicht), bekommt die Seite Reiter: *Tracker* (dieses Dashboard),
   *Überwachungs-Graph* (eine Heatmap Gerät × Firma und eine Firmen-Rangliste, mit einem

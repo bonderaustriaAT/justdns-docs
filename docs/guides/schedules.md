@@ -1,5 +1,6 @@
 # Zeitpläne
 
+*Eine englische Fassung dieser Anleitung liegt in [schedules.md](schedules.md).*
 
 Richtlinien gelten in JustDNS normalerweise **rund um die Uhr**. **Zeitpläne**
 ergänzen die fehlende Dimension — die **Zeit**. Ein Zeitplan ist ein
@@ -28,7 +29,7 @@ Du verwaltest das alles auf der Seite **Zeitpläne**.
     hat weiterhin Vorrang, erlaubte Namen bleiben also erreichbar (praktisch für ein
     Schulportal oder eine Notfallnummer).
   - **Listen/Domains** — legt ein zusätzliches Delta über die normale Filterung:
-    Blocklisten oder [Dienste](blocked-services.md) ein- oder ausschalten oder
+    Blocklisten oder [Dienste](blocked-services.de.md) ein- oder ausschalten oder
     einzelne Domains blocken/erlauben, genau wie bei einer Geräte- oder
     Gruppenrichtlinie.
 
@@ -55,7 +56,7 @@ Globale Vorgabe  →  Gruppe  →  Gerät        (deine normale Richtlinie, imme
 ## Zeitzone
 
 Fenster werden in der **Zeitzone** ausgewertet, die du unter
-[Einstellungen](settings.md) → *Zeitzone für Zeitpläne* festlegst. Wähle deine
+[Einstellungen](settings.de.md) → *Zeitzone für Zeitpläne* festlegst. Wähle deine
 lokale IANA-Zone (z. B. `Europe/Vienna`), damit „22:00–07:00" die lokale
 Schlafenszeit meint und das Fenster der Sommerzeit-Umstellung automatisch folgt.
 Standard (ein leeres Feld) ist UTC. Ein Name, der keine bekannte IANA-Zone ist (etwa
@@ -118,7 +119,7 @@ restliche Tag bleibt unberührt, und andere Geräte sehen die Regel nie.
   ihn korrigierst oder entfernst, die Auflösung bricht nie ab. Ein Geräte-Zeitplan
   zielt auf eine Adresse, nicht auf den Geräte-Eintrag: Nach dem Entfernen des Geräts
   gilt er für diese Adresse weiter.
-- Alles hier ist in deinem [Backup](backup.md) enthalten.
+- Alles hier ist in deinem [Backup](backup.de.md) enthalten.
 - Zeitpläne verursachen keine messbare Latenz: sie werden in fertige Richtlinien
   eingefaltet, und der DNS-Hot-Path matcht weiterhin nur eine fertige Richtlinie
   (siehe unten).

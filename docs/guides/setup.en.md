@@ -1,5 +1,6 @@
 # First-run setup
 
+*A German version of this guide is in [setup.de.md](setup.de.md).*
 
 The first time you open JustDNS, a short **setup wizard** runs. It creates your admin
 login and gets DNS working, so you can start using the dashboard right away. You only

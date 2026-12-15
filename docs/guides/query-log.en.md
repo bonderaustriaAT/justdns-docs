@@ -1,5 +1,6 @@
 # The query log
 
+*A German version of this guide is in [query-log.de.md](query-log.de.md).*
 
 The **DNS log** (the **Log** page in the menu) is the detailed record of every DNS lookup:
 what was asked, by which device, when, how it was answered, and what it resolved to.

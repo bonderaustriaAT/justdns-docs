@@ -1,5 +1,6 @@
 # System & diagnostics
 
+*A German version of this guide is in [system-logs.de.md](system-logs.de.md).*
 
 The **System & diagnostics** page (in the *System* section of the menu, admin only)
 answers one question: **if something is wrong, where?** It shows a live feed of its

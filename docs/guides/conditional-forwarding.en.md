@@ -1,5 +1,6 @@
 # Conditional forwarding
 
+*A German version of this guide is in [conditional-forwarding.de.md](conditional-forwarding.de.md).*
 
 With conditional forwarding, JustDNS sends queries for chosen zones to a DNS server of
 your own instead of the normal upstreams. Typical cases:

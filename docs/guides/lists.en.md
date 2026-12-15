@@ -1,5 +1,6 @@
 # Block & allow lists
 
+*A German version of this guide is in [lists.de.md](lists.de.md).*
 
 This is where you decide what JustDNS blocks for the whole network by default, and
 what it should always let through. Open the **Block/Allow** page.

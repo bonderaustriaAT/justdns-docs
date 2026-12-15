@@ -1,5 +1,6 @@
 # Devices
 
+*A German version of this guide is in [devices.de.md](devices.de.md).*
 
 Your network speaks in IP addresses — `192.168.20.37`, `192.168.20.41` — which tell
 you nothing at a glance. The **Devices** page lets you give those addresses friendly

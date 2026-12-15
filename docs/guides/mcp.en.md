@@ -1,5 +1,6 @@
 # MCP Connector
 
+*A German version of this guide is in [mcp.de.md](mcp.de.md).*
 
 The MCP Connector gives external tools like Claude, Cursor or GitHub Copilot **read-only** access to
 your JustDNS. You can ask in natural language what is happening on your network without opening the

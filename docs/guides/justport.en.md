@@ -1,5 +1,6 @@
 # JustPort
 
+*A German version of this guide is in [justport.de.md](justport.de.md).*
 
 JustPort gives services in your home network a short name. Instead of `192.168.20.40:8096`
 you type `kino.justdns`, instead of `192.168.20.30:25566` Minecraft only needs `mc.justdns`.

@@ -1,5 +1,6 @@
 # The overview
 
+*A German version of this guide is in [overview.de.md](overview.de.md).*
 
 The **Overview** is the home screen — a live dashboard of what your DNS is doing
 right now and over the last day. Apart from pausing protection, you don't configure

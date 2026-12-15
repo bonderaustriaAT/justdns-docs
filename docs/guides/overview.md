@@ -1,5 +1,6 @@
 # Die Übersicht
 
+*Eine englische Fassung dieser Anleitung liegt in [overview.md](overview.md).*
 
 Die **Übersicht** ist der Startbildschirm — ein Live-Dashboard dessen, was dein DNS
 gerade und über den letzten Tag tut. Außer dem Pausieren des Schutzes stellst du hier
@@ -22,7 +23,7 @@ nichts ein; sie ist der Puls des Systems.
   Viertelstunde ein Strahl.
 - **Aktivste Geräte** und **Am häufigsten geblockt**: für die letzten 24 Stunden oder
   für den Zeitraum, den du in der Uhr gewählt hast, mit Namen, wenn du die Geräte
-  [benannt hast](devices.md).
+  [benannt hast](devices.de.md).
 - **Zuletzt aufgelöst**: die neuesten Anfragen mit Gerät und Art der Antwort, mit
   Link ins ganze Protokoll.
 - **Zahlenzeile**: Anfragen insgesamt, davon geblockt, Anteil aus dem Cache und wie
@@ -91,7 +92,7 @@ genutzt wird.
 Die Live-Rate wird auf dem Client aus aufeinanderfolgenden Anfragen des
 Statistik-Endpunkts abgeleitet, nicht serverseitig gespeichert. Die 24-Stunden-Werte
 und die Antwortzeit-Perzentile werden über aufgezeichnete Anfragen im Protokoll-Store
-berechnet, hängen also davon ab, dass das [Protokoll](query-log.md) aktiv ist. Die
+berechnet, hängen also davon ab, dass das [Protokoll](query-log.de.md) aktiv ist. Die
 24-Stunden-Antwortzeit wird über **alle** Anfragen genommen, Cache-Treffer
 eingeschlossen, deshalb liest sich eine Cache-lastige Node schnell; der Median
 steht gerade deshalb da, damit eine einzelne langsame Upstream-Anfrage die Schlagzahl

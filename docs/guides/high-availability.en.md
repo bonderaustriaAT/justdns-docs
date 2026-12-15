@@ -1,5 +1,6 @@
 # High availability (node mesh)
 
+*A German version of this guide is in [high-availability.de.md](high-availability.de.md).*
 
 A single JustDNS is a single point of failure: when it reboots, updates or
 crashes, name resolution on your network stops. High availability lets you run

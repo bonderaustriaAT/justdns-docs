@@ -1,5 +1,6 @@
 # Backup & restore
 
+*A German version of this guide is in [backup.de.md](backup.de.md).*
 
 A **backup** saves your whole JustDNS configuration to a single file you can keep
 safe, move to another machine, or restore after a reinstall. Backup and restore live

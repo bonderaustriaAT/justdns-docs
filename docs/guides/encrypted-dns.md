@@ -1,5 +1,6 @@
 # Verschlüsseltes Client-DNS (DoT & DoH)
 
+*Eine englische Fassung dieser Anleitung liegt in [encrypted-dns.md](encrypted-dns.md).*
 
 Standardmäßig reden deine Geräte mit JustDNS **im Klartext** auf Port 53: Wer im
 selben Netzwerk sitzt (oder dein Internetanbieter, sobald der Verkehr das Haus
@@ -32,7 +33,7 @@ Einstellungsseite den **Expertenmodus** einschalten), in der Gruppe *Deine Gerä
    Hostnamen lassen sich DoT und DoH nicht einschalten.
 2. **Hostnamen auf JustDNS zeigen lassen** — im Netzwerk. Trag den Namen am besten
    **im Router** ein (lokaler Hostnamen-Eintrag), nicht in JustDNS selbst. Ein
-   [DNS-Rewrite](rewrites.md) in JustDNS tut es zwar auch, hat aber einen Haken:
+   [DNS-Rewrite](rewrites.de.md) in JustDNS tut es zwar auch, hat aber einen Haken:
    Ein Gerät muss den Namen auflösen, **bevor** es verschlüsselt verbinden kann, und
    fragt dafür seinen bisherigen Klartext-Resolver. Beantwortet JustDNS den Namen
    selbst, hängt der verschlüsselte Zugang an der unverschlüsselten Auflösung durch
@@ -49,7 +50,7 @@ Einstellungsseite den **Expertenmodus** einschalten), in der Gruppe *Deine Gerä
 
 Eine verschlüsselte Verbindung braucht ein Zertifikat, dem das Gerät vertraut. DoT
 und DoH haben je ein **Zertifikats-Dropdown** (*Zertifikat für DoT* / *Zertifikat
-für DoH*): wähle einen Eintrag aus dem [Zertifikatsspeicher](certificates.md) oder
+für DoH*): wähle einen Eintrag aus dem [Zertifikatsspeicher](certificates.de.md) oder
 *Standard (automatisch erzeugt)* für den Speicher-Standard. Du kannst beide auf dasselbe Zertifikat
 zeigen lassen oder jedem ein eigenes geben.
 
@@ -63,7 +64,7 @@ wählst. Es wird beim ersten Start für den dann gesetzten Hostnamen ausgestellt
 neuen Installation ist der meist leer (das Zertifikat gilt dann nur für
 `localhost`), erzeuge also ein Zertifikat für deinen Hostnamen, sobald du ihn
 eingetragen hast. Den vollen Ablauf beschreibt die
-[Zertifikate-Anleitung](certificates.md).
+[Zertifikate-Anleitung](certificates.de.md).
 
 Ein Zertifikat hier zu wählen speichert nur deine **Auswahl**; auf dieser Seite wird
 nichts hochgeladen, und ein auf der Zertifikate-Seite erneuertes Zertifikat wird
@@ -96,7 +97,7 @@ CA-Installation nötig; bei einem aus der JustDNS-CA zuerst der CA vertrauen.
 Netzwerkeinstellungen oder über ein Konfigurationsprofil. Bei einem Zertifikat aus der
 JustDNS-CA muss das System zuerst der CA vertrauen.
 
-**Mit zwei Nodes ([Hochverfügbarkeit](high-availability.md)).** Firefox und Chrome
+**Mit zwei Nodes ([Hochverfügbarkeit](high-availability.de.md)).** Firefox und Chrome
 nehmen genau **eine** DoH-URL und weichen nicht auf eine zweite aus: Ist diese Node weg,
 scheitert der Browser oder fällt je nach Einstellung auf den System-Resolver zurück.
 Für echtes Ausweichen DoH lieber systemweit einrichten. Unter Windows 11 beide
@@ -112,8 +113,8 @@ lassen, nicht über Nginx Proxy Manager, Traefik, Caddy oder Ähnliches. JustDNS
 TLS selbst und vertraut bei DoH nie `X-Forwarded-For`. Hinter einem Proxy käme jede
 Anfrage von dessen Adresse: Geräte- und Gruppenregeln griffen nicht mehr, und im
 Protokoll stünde der Proxy statt des Geräts. Für ein vertrauenswürdiges Zertifikat
-stattdessen [JustACME](justacme.md) oder ein Zertifikat von der Seite
-[Zertifikate](certificates.md) nehmen.
+stattdessen [JustACME](justacme.de.md) oder ein Zertifikat von der Seite
+[Zertifikate](certificates.de.md) nehmen.
 
 ## DoH ganz ohne Namensauflösung
 
@@ -121,7 +122,7 @@ DoT verlangt immer einen Hostnamen: Android nimmt im Feld *Privates DNS* keine
 IP-Adresse an, und das Protokoll kennt keine Bootstrap-Adresse. Ein Gerät muss den
 Namen also einmal unverschlüsselt auflösen, bevor es verschlüsselt verbinden kann.
 
-Bei **DoH** lässt sich das umgehen. Auf der Seite [Zertifikate](certificates.md)
+Bei **DoH** lässt sich das umgehen. Auf der Seite [Zertifikate](certificates.de.md)
 kannst du neben Namen auch **IP-Adressen** in ein Zertifikat eintragen. Erzeuge eines
 mit der LAN-Adresse von JustDNS, wähle es als Zertifikat für DoH, und der Endpunkt
 funktioniert direkt über die IP:
@@ -168,21 +169,21 @@ Port 443 ist oft von anderen Diensten belegt, deshalb liegt DoH auf 8443; lege e
 nur dann hinter dein eigenes 443, wenn dort nichts anderes gebraucht wird.
 
 **Wo das Zertifikat liegt.** Zertifikate liegen im
-[Zertifikatsspeicher](certificates.md) unter `JUSTDNS_CERTS_DIR` (`/data/certs`
+[Zertifikatsspeicher](certificates.de.md) unter `JUSTDNS_CERTS_DIR` (`/data/certs`
 im Image), ein Unterverzeichnis je Zertifikat. DoT und DoH speichern nur die **Id**
 des ausgelieferten (`dotCertId` / `dohCertId`); eine leere Id meint den
 Speicher-Standard. Weil `/data` das persistente Volume ist, **übersteht der Speicher
 Image-Updates und Neustarts** — ein Fingerabdruck bleibt über Upgrades gleich, du
 installierst die CA also nur einmal. Schlüssel liegen **nicht** in einer
-[Konfigurations-Backup](backup.md) (ein Backup enthält die An/Aus-Schalter,
+[Konfigurations-Backup](backup.de.md) (ein Backup enthält die An/Aus-Schalter,
 den Hostnamen und die Auswahlen, nicht die private Identität des Servers); nach dem
 Einspielen auf einer frischen Maschine die Zertifikate auf der Zertifikate-Seite neu
-erzeugen oder erneut hochladen. In einem [Cluster](high-availability.md) werden die
+erzeugen oder erneut hochladen. In einem [Cluster](high-availability.de.md) werden die
 Zertifikate selbst zwischen den Nodes synchronisiert, jede Node behält aber ihren
 eigenen Hostnamen und ihre eigene DoT/DoH-Auswahl.
 
 **Die JustDNS-CA installieren.** Lade sie zuerst oben auf der
-[Zertifikate-Seite](certificates.md) herunter, als `.crt` oder als `.pem`. Es ist
+[Zertifikate-Seite](certificates.de.md) herunter, als `.crt` oder als `.pem`. Es ist
 dieselbe CA für den ganzen Cluster, auch dort, wo JustPort oder JustHome sie zeigen.
 Dann:
 

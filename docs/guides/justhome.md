@@ -1,5 +1,6 @@
 # JustHome
 
+*Eine englische Fassung dieser Anleitung liegt in [justhome.md](justhome.md).*
 
 JustHome baut Startseiten für dein Heimnetz: eine Seite mit allen Diensten, die es bei
 dir gibt, etwa Nextcloud, Jellyfin, Home Assistant oder der Drucker. Du kannst mehrere
@@ -66,7 +67,7 @@ Modul-Webserver; es startet kein zusätzlicher Webserver. Die eigene IP
 erkennt JustDNS automatisch.
 
 - Die Geräte müssen JustDNS als DNS-Server nutzen, sonst kennen sie die Adresse nicht.
-- Gibt es für die Adresse schon einen eigenen [DNS-Rewrite](rewrites.md), hat der
+- Gibt es für die Adresse schon einen eigenen [DNS-Rewrite](rewrites.de.md), hat der
   Rewrite Vorrang, und JustHome zeigt eine Warnung beim Portal. Neue Adressen weichen solchen
   Namen von selbst aus.
 - Bei Diensten reicht die Adresse ohne `http://`, etwa `nas.lan:5000`. JustHome ergänzt
@@ -81,7 +82,7 @@ erkennt JustDNS automatisch.
 
 Unter **Einstellungen** am Portal schaltest du **HTTPS mit lokalem Zertifikat** ein. Das
 Portal bekommt dann ein Zertifikat der JustDNS-CA, derselben CA wie bei
-[JustPort](justport.md), und ist unter `https://home.justdns` erreichbar.
+[JustPort](justport.de.md), und ist unter `https://home.justdns` erreichbar.
 
 - Sobald das Zertifikat da ist, leitet JustDNS Aufrufe über `http://` auf `https://`
   weiter, auch die Anmeldung am Portal. Bis dahin läuft das Portal weiter über `http://`.

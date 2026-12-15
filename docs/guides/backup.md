@@ -1,11 +1,12 @@
 # Backup & Wiederherstellung
 
+*Eine englische Fassung dieser Anleitung liegt in [backup.md](backup.md).*
 
 Ein **Backup** speichert deine ganze JustDNS-Konfiguration in eine einzige Datei,
 die du sicher aufbewahren, auf eine andere Maschine bringen oder nach einer
 Neuinstallation zurückspielen kannst. Backup und Wiederherstellung liegen unter
-[Einstellungen](settings.md) in **Backup & Wiederherstellung** (und die
-Wiederherstellung wird auch bei der [Ersteinrichtung](setup.md) angeboten). Dieselbe
+[Einstellungen](settings.de.md) in **Backup & Wiederherstellung** (und die
+Wiederherstellung wird auch bei der [Ersteinrichtung](setup.de.md) angeboten). Dieselbe
 Karte kann ein Backup auch nach Zeitplan auf ein Netzlaufwerk schreiben (siehe
 [Automatisches Backup](#automatisches-backup-auf-ein-netzlaufwerk)).
 
@@ -16,12 +17,12 @@ Alles, was du im Dashboard eingestellt hast:
 - Deine Einstellungen (Upstream-Server, Safe Search, Block-Antwort, Protokollierung, …)
 - Deine Block- und Freigabelisten und deine Feed-Abos
 - Deine DNS-Rewrites und Adress-Objekte
-- Deine benannten Geräte, Gruppen und ihre [Richtlinien](policies.md)
-- Deine [Zeitpläne](schedules.md) und JustPort-Namen
+- Deine benannten Geräte, Gruppen und ihre [Richtlinien](policies.de.md)
+- Deine [Zeitpläne](schedules.de.md) und JustPort-Namen
 - Alle Benutzerkonten mit Rolle, Passwort-Hash, Zwei-Faktor-Anmeldung und API-Tokens
-- [JustConnect](justconnect.md): Ordner, Verbindungen, Rechte, vertraute Host-Keys
+- [JustConnect](justconnect.de.md): Ordner, Verbindungen, Rechte, vertraute Host-Keys
   sowie die gespeicherten SSH-Schlüssel und Passwörter
-- [JustACME](justacme.md): DNS-Anbieter mit ihren Tokens, die Liste der Zertifikate,
+- [JustACME](justacme.de.md): DNS-Anbieter mit ihren Tokens, die Liste der Zertifikate,
   Konto und Kontoschlüssel (die geholten Zertifikate holt JustACME nach einer
   Wiederherstellung selbst neu)
 
@@ -75,7 +76,7 @@ Teil beim Einspielen, wird alles auf den Stand vor der Wiederherstellung zurück
 Was in der Datei fehlt (Webhook-URL, Metrics-Token), behält seinen aktuellen Wert, und
 der Knoten behält seine eigene Konfiguration des automatischen Backups.
 
-In einem [Hochverfügbarkeits](high-availability.md)-Cluster mit Hauptnode spielst du
+In einem [Hochverfügbarkeits](high-availability.de.md)-Cluster mit Hauptnode spielst du
 das Backup auf der Hauptnode ein: Ein Follower weist sie ab, und von der Hauptnode aus
 synchronisiert sich die wiederhergestellte Konfiguration auf jeden Knoten.
 
@@ -97,7 +98,7 @@ letzte Backup, das Intervall, die Aufbewahrung und den letzten Fehler.
 > **Raspberry Pi (arm64): nur Samba/SMB.** In der arm64-Version ist NFS nicht enthalten.
 > Auf einem Raspberry Pi bietet die Oberfläche deshalb nur **Samba** an, und ein
 > automatisches Backup per NFS ist dort nicht möglich. Details in der
-> [Pi-Anleitung](raspberry-pi.md).
+> [Pi-Anleitung](raspberry-pi.de.md).
 
 Die Dateien haben dasselbe Format wie ein manueller Download
 (`justdns-backup-<Datum>-<Uhrzeit>.jdbak`) und lassen sich genauso zurückspielen. Ältere
@@ -117,7 +118,7 @@ synchronisiert haben.
   Auch ein älteres, unverschlüsseltes Backup (von vor dieser Funktion) kommt noch
   zurück — lass das Passwortfeld dafür leer.
 - Nach einer Wiederherstellung wirkt alles live — kein Neustart nötig.
-- Das Ein-Klick-[Update](updates.md) schreibt vor dem Start eine eigenes verschlüsseltes
+- Das Ein-Klick-[Update](updates.de.md) schreibt vor dem Start eine eigenes verschlüsseltes
   Backup nach `/data/backups`.
 
 ---
@@ -154,5 +155,5 @@ entfernt. Eine abgebrochene Übertragung ersetzt also nie ein gutes Backup.
 
 All dieser Zustand liegt auf dem `/data`-Volume, der Schlüssel für die Verschlüsselung im
 Ruhezustand auf seinem eigenen `/keys`-Volume (siehe
-[Verschlüsselung im Ruhezustand](secrets-at-rest.md)); diese beiden Volumes überstehen
+[Verschlüsselung im Ruhezustand](secrets-at-rest.de.md)); diese beiden Volumes überstehen
 ein Image-Update, ein Backup ist also deine Kopie dieses Zustands außerhalb der Kiste.

@@ -1,5 +1,6 @@
 # Privacy dashboard
 
+*A German version of this guide is in [privacy-trackers.de.md](privacy-trackers.de.md).*
 
 The [query log](query-log.md) answers *what* was asked. The **Privacy** page answers
 *who is behind it*: it takes every name your devices resolved and attributes it to the

@@ -1,5 +1,6 @@
 # JustHome
 
+*A German version of this guide is kept in [justhome.de.md](justhome.de.md).*
 
 JustHome builds start pages for your home network: one page with every service you run,
 such as Nextcloud, Jellyfin, Home Assistant or the printer. You can create several

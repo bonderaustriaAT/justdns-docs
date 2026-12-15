@@ -1,5 +1,6 @@
 # JustConnect Scripts
 
+*A German version of this guide is available at [justconnect-scripts.de.md](justconnect-scripts.de.md).*
 
 Scripts let you run shell commands on one or more servers at once and compare the results per host.
 Manage them in the **Scripts** tab on the JustConnect page.

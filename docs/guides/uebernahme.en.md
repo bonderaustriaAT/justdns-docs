@@ -1,5 +1,6 @@
 # Import from Pi-hole and AdGuard Home
 
+*A German version of this guide is in [uebernahme.de.md](uebernahme.de.md).*
 
 Moving from Pi-hole or AdGuard Home to JustDNS should not mean typing your lists, rules and
 device names a second time. The import reads the old install and creates whatever JustDNS can
