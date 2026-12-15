@@ -1,0 +1,123 @@
+site_name: JustDNS Docs
+site_url: https://docs.justdns.justfuture.at
+site_description: Documentation for JustDNS — the DNS filter for your network.
+
+repo_url: https://github.com/bonderaustriaAT/justdns-docs
+
+theme:
+  name: material
+  language: de
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Dunkles Design
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Helles Design
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - toc.integrate
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang:
+        - de
+        - en
+  - i18n:
+      default_language: de
+      docs_structure: suffix
+      languages:
+        - locale: de
+          default: true
+          name: Deutsch
+          build: true
+        - locale: en
+          name: English
+          build: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+
+extra:
+  alternate:
+    - name: Deutsch
+      link: /
+      lang: de
+    - name: English
+      link: /en/
+      lang: en
+
+nav:
+  - Start: index.md
+  - Erste Schritte:
+    - Einrichtung: guides/setup.md
+    - Übersicht: guides/overview.md
+    - Geräte: guides/devices.md
+  - DNS:
+    - Verschlüsseltes DNS: guides/encrypted-dns.md
+    - DNSSEC: guides/dnssec.md
+    - Rekursiver DNS: guides/recursive-dns.md
+    - Bedingtes Forwarding: guides/conditional-forwarding.md
+  - Schutz:
+    - Listen: guides/lists.md
+    - Phishing: guides/phishing.md
+    - Privacy & Tracker: guides/privacy-trackers.md
+    - Dienste sperren: guides/blocked-services.md
+    - Browser-Härtung: guides/browser-hardening.md
+    - Richtlinien: guides/policies.md
+    - Rewrites: guides/rewrites.md
+    - Zeitpläne: guides/schedules.md
+  - Module:
+    - JustZone (Lokale Zone): guides/justzone.md
+    - JustACME (Zertifikate): guides/justacme.md
+    - JustConnect (SSH): guides/justconnect.md
+    - JustConnect Scripts: guides/justconnect-scripts.md
+    - JustHome (Smart Home): guides/justhome.md
+    - JustPort (Reverse Proxy): guides/justport.md
+  - System:
+    - Einstellungen: guides/settings.md
+    - Benutzer & MFA: guides/users-roles-mfa.md
+    - Zustand: guides/health.md
+    - Statistiken: guides/stats.md
+    - Metriken: guides/metrics.md
+    - Protokoll: guides/query-log.md
+    - System-Logs: guides/system-logs.md
+    - Benachrichtigungen: guides/notifications.md
+    - Updates: guides/updates.md
+    - Backup: guides/backup.md
+    - Zertifikate: guides/certificates.md
+    - Verschlüsselung: guides/secrets-at-rest.md
+    - Hochverfügbarkeit: guides/high-availability.md
+  - Integration:
+    - Home Assistant: guides/home-assistant.md
+    - MCP: guides/mcp.md
+    - GeoIP & Weltkarte: guides/geoip.md
+    - Weltkarte: guides/world-map.md
+    - Raspberry Pi: guides/raspberry-pi.md
+    - Berichte: guides/reports.md
+    - Übernahme: guides/uebernahme.md
+    - Entscheidungs-Trace: guides/decision-trace.md
