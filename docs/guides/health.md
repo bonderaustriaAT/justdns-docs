@@ -3,11 +3,11 @@
 
 Die Seite **Zustand** (im Menü unter *Einstellungen*, nur für Admins) zeigt, wie es
 jedem Knoten gerade geht: DNS, Container-RAM, Festplatte, Version und Updater. Ohne
-Cluster steht dort nur dieser Knoten, mit [Hochverfügbarkeit](high-availability(.md))
+Cluster steht dort nur dieser Knoten, mit [Hochverfügbarkeit](high-availability.md)
 jeder Knoten des Clusters. Die Seite lädt alle 10 Sekunden neu.
 
 Die Seite zeigt nur an. Aktualisiert wird unter **System & Diagnose** (siehe
-[Updates](updates(.md))), der Abgleich im Cluster steht unter **Hochverfügbarkeit**.
+[Updates](updates.md)), der Abgleich im Cluster steht unter **Hochverfügbarkeit**.
 
 ## Oben: das Urteil
 
@@ -42,7 +42,7 @@ führt ein Link zu **Hochverfügbarkeit**.
 - **Laufzeit**: Docker, Podman, LXC oder direkt am Host, bei Docker mit Netzmodus.
 - **Updater-Container**: Läuft, Veraltet, Kein Lebenszeichen oder Nicht eingerichtet.
   Was zu tun ist, steht unter
-  [Updater von Hand erneuern](updates(.md)#updater-von-hand-erneuern).
+  [Updater von Hand erneuern](updates.md#updater-von-hand-erneuern).
 - Unten die DNS-Zugänge (UDP, TCP, DoT, DoH), Anfragen je Sekunde und aktive Geräte.
 
 Die Farbe der Karte ist der schlechteste Wert: grün **Gesund**, gelb **Prüfen**, rot
@@ -62,7 +62,7 @@ Liegt `/data` weder in einem Volume noch in einem Ordner des Hosts, sondern im
 Container selbst, gehen Einstellungen, Listen und Protokolle beim nächsten Update
 verloren. Die Karte wird dann rot. Abhilfe: zuerst unter **Einstellungen** ein Backup
 ziehen, dann den Container mit einem Volume für `/data` neu anlegen (siehe
-[Einrichtung](setup(.md))) und das Backup einspielen.
+[Einrichtung](setup.md)) und das Backup einspielen.
 
 ## RAM-Grenze im Container sichtbar machen
 

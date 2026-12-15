@@ -1,7 +1,7 @@
 # Weltkarte und beobachtete Netze
 
 
-Die [GeoIP-Funktion](geoip(.md)) zeigt schon Land und Netz hinter jeder Antwort. Die
+Die [GeoIP-Funktion](geoip.md) zeigt schon Land und Netz hinter jeder Antwort. Die
 Weltkarte macht daraus ein Bild, und die Beobachtungsliste macht daraus eine Aktion: Du
 kannst ein Land oder ein Netz als **beobachtet** markieren, und JustDNS hebt dann jede
 Antwort hervor, die dorthin auflöst – fürs ganze Netz oder nur für ein Gerät bzw. eine
@@ -9,7 +9,7 @@ Gruppe.
 
 Das ist **rein ein Lese-Marker**. Beobachten blockt nie etwas und berührt nie den
 DNS-Hotpath; es markiert und – wenn du willst – benachrichtigt. Um ein Ziel wirklich zu blocken,
-nimmst du wie gewohnt eine Geräte- oder Gruppen-[Richtlinie](policies(.md)).
+nimmst du wie gewohnt eine Geräte- oder Gruppen-[Richtlinie](policies.md).
 
 ## Die Karte
 

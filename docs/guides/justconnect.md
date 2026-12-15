@@ -24,7 +24,7 @@ Sitzung und nichts lässt sich ändern; gespeicherte Verbindungen bleiben erhalt
 ## Wer darf was
 
 JustConnect kennt nur die Benutzer aus JustDNS (siehe
-[Benutzer, Rollen und Zwei-Faktor-Anmeldung](users-roles-mfa(.md))).
+[Benutzer, Rollen und Zwei-Faktor-Anmeldung](users-roles-mfa.md)).
 
 - **Admins** sehen und ändern alles außer privaten Verbindungen anderer, legen Ordner und geteilte Zugänge an und vergeben die Rechte.
 - Rechte gibt es **pro Ordner** und Benutzer, in drei Stufen:
@@ -45,7 +45,7 @@ Liste über den Stift neben dem Ordnernamen um; dort lässt sich ein leerer Ordn
 
 **Verbindung** rechts oben öffnet den Dialog. Trag unter **Gerät oder Adresse** eine IP oder einen
 Namen aus dem lokalen Netz ein. Beim Tippen schlägt JustConnect passende Einträge aus deiner
-Geräteliste und aus [JustPort](justport(.md)) vor; *… direkt verwenden* übernimmt genau das, was du
+Geräteliste und aus [JustPort](justport.md) vor; *… direkt verwenden* übernimmt genau das, was du
 getippt hast.
 
 Das Feld **Port** ist anfangs leer, 22 steht nur als Platzhalter da, weil SSH auch auf anderen Ports
@@ -115,14 +115,14 @@ mit `JustConnect: WebSocket` bzw. `JustConnect: no WebSocket upgrade`.
   und IPv6 `fc00::/7`. Ein Name muss auf eine solche Adresse auflösen.
 - Höchstens 8 offene Sitzungen pro Benutzer und 32 insgesamt.
 - Eine Sitzung ohne Eingabe wird nach einer Stunde geschlossen.
-- Es wird nichts aufgezeichnet. Das [Audit-Log](users-roles-mfa(.md)#das-audit-log-administratoren)
+- Es wird nichts aufgezeichnet. Das [Audit-Log](users-roles-mfa.md#das-audit-log-administratoren)
   vermerkt, wer eine Sitzung geöffnet oder beendet, Geräte, Ordner oder Zugänge geändert und einen
   Host-Key bestätigt oder entfernt hat.
 
 ## Backup und Hochverfügbarkeit
 
-Ein [Backup](backup(.md)) enthält JustConnect vollständig: Ordner, Verbindungen, Rechte,
+Ein [Backup](backup.md) enthält JustConnect vollständig: Ordner, Verbindungen, Rechte,
 vertraute Host-Keys sowie die gespeicherten Schlüssel und Passwörter. In einem
-[Cluster](high-availability(.md)) wird all das über den verschlüsselten Sync zwischen den Nodes auf
+[Cluster](high-availability.md) wird all das über den verschlüsselten Sync zwischen den Nodes auf
 jede Node übertragen, eine Verbindung funktioniert also von jeder Node aus. Eine Sitzung läuft immer
 auf der Node, an der du angemeldet bist.

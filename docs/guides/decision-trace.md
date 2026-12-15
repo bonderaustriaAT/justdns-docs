@@ -1,7 +1,7 @@
 # Warum eine Anfrage geblockt wurde (Entscheidungs-Trace)
 
 
-Jeder Eintrag im [Protokoll](query-log(.md)) kann dir sagen, **warum** JustDNS ihn so
+Jeder Eintrag im [Protokoll](query-log.md) kann dir sagen, **warum** JustDNS ihn so
 beantwortet hat, wie er beantwortet wurde. Ein farbiges **Grund-Tag** in der Zeile nennt
 die Ursache auf einen Blick, und wenn du den Eintrag öffnest, erscheint der
 **Entscheidungs-Trace**: die Stufen, die der Resolver der Reihe nach durchlaufen hat, mit
@@ -13,11 +13,11 @@ ohne zu raten, und die Korrektur ist nur einen Klick entfernt.
 Eine geblockte oder gewarnte Zeile trägt direkt neben dem Namen ein kleines farbiges Tag,
 damit du das Protokoll überfliegen und die Ursache sehen kannst, ohne etwas zu öffnen:
 
-- **Blockliste** (rot) — ein Name auf einer deiner [Blocklisten](lists(.md)) oder ein
+- **Blockliste** (rot) — ein Name auf einer deiner [Blocklisten](lists.md) oder ein
   per CNAME getarnter Tracker, der enttarnt wurde.
 - **Threat-IP** (blau) — die Antwort löste auf eine Adresse auf einer
-  Antwort-IP-[Bedrohungsliste](lists(.md)) auf, also wurde die ganze Antwort verweigert.
-- **Phishing** und **Warnung**: ein [Phishing](phishing(.md))-Block oder ein reiner
+  Antwort-IP-[Bedrohungsliste](lists.md) auf, also wurde die ganze Antwort verweigert.
+- **Phishing** und **Warnung**: ein [Phishing](phishing.md)-Block oder ein reiner
   Warn-Treffer. Diese Zeilen zeigen statt eines eigenen Tags den **Phishing**-Marker, rot
   für einen Block und gelb für eine Warnung.
 
@@ -45,7 +45,7 @@ weggeklappt; die entscheidende Stufe und die neutralen Hinweise sind sofort zu s
 
 ## Das Pause-Banner
 
-Wenn beim Eintreffen der Anfrage die Schutz-Pause in der [Übersicht](overview(.md)) aktiv war, sagt dir
+Wenn beim Eintreffen der Anfrage die Schutz-Pause in der [Übersicht](overview.md) aktiv war, sagt dir
 ein Banner oben im Trace das. Während die Pause läuft, werden die Schutzstufen
 übersprungen und darum nicht aufgeführt: der Trace zeigt, wie die Anfrage tatsächlich
 behandelt wurde, nicht wie sie mit aktivem Schutz behandelt worden wäre.
@@ -56,17 +56,17 @@ Die entscheidende Stufe ist ein **Link**. Er führt dich direkt auf die Seite, d
 Regel verwaltet, mit der richtigen Stelle hervorgehoben:
 
 - Ein **Namensblock** oder eine **CNAME-Enttarnung** öffnet deine eigenen
-  [Listen](lists(.md)) beim Freigabe-Editor, sodass du den Namen in einem Schritt als
+  [Listen](lists.md) beim Freigabe-Editor, sodass du den Namen in einem Schritt als
   Ausnahme hinzufügen kannst.
-- Ein **Antwort-IP**-Block öffnet die [Listen](lists(.md))-Presets, vorgefiltert auf die
+- Ein **Antwort-IP**-Block öffnet die [Listen](lists.md)-Presets, vorgefiltert auf die
   Threat-IP-Listen.
-- Ein **Phishing**-Treffer öffnet die [Phishing-Schutz](phishing(.md))-Seite.
+- Ein **Phishing**-Treffer öffnet die [Phishing-Schutz](phishing.md)-Seite.
 
 So bist du bei einem Fehlalarm nur einen Klick von der Seite entfernt, die ihn behebt.
 
 ## Im Cluster
 
-In einem [Hochverfügbarkeits](high-availability(.md))-Cluster enthält die gespeicherte
+In einem [Hochverfügbarkeits](high-availability.md)-Cluster enthält die gespeicherte
 Historie auch die Zeilen der anderen Nodes, und das **Server-Abzeichen** an der Zeile
 sagt dir, welche Node entschieden hat. Der vollständige Trace wird aber nicht zwischen
 den Nodes kopiert: Er bleibt auf der Node, die geantwortet hat. Öffnest du eine Zeile,

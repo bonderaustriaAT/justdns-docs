@@ -47,7 +47,7 @@ das DNSSEC-Ergebnis. Das Gerät bekommt dieselbe Antwort wie ohne Phishing-Schut
   **NRD-Listen** zum Anklicken (siehe unten). Je mehr Fenster aktiv sind, desto
   weiter reicht die Abdeckung, und desto mehr Arbeitsspeicher kostet die Liste.
 - Ein **Webhook-Schalter** (*Webhook-Benachrichtigung bei Treffern*) meldet Treffer
-  zusätzlich über die globalen [Benachrichtigungen](notifications(.md)). Er lässt
+  zusätzlich über die globalen [Benachrichtigungen](notifications.md). Er lässt
   sich erst einschalten, wenn unter Einstellungen ein Webhook eingerichtet ist.
   Meldungen werden pro Gerät und
   Domain zusammengefasst: Eine offene Seite, die laufend dieselbe Domain
@@ -56,7 +56,7 @@ das DNSSEC-Ergebnis. Das Gerät bekommt dieselbe Antwort wie ohne Phishing-Schut
   Protokoll, jeweils mit Art (*Nachahmer*, *Punycode*, *Neu registriert*) und
   Modus (*Gewarnt* oder *Geblockt*).
 
-Ein Treffer taucht außerdem direkt im [Protokoll](query-log(.md)) auf: als
+Ein Treffer taucht außerdem direkt im [Protokoll](query-log.md) auf: als
 kleine *Phishing*-Pille in der Statusspalte neben der Quelle (bernstein beim
 Warnen, rot beim Blocken). Art und nachgeahmte Marke stehen im Tooltip und als
 eigenes Feld in der Detailansicht einer Zeile. Namen stehen dort in ihrer

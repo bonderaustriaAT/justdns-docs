@@ -11,7 +11,7 @@ eigentlich?“.
 Jeder Eintrag zeigt:
 
 - **Zeit** der Anfrage.
-- **Gerät / Client** — der Gerätename, wenn du es [benannt hast](devices(.md)), sonst
+- **Gerät / Client** — der Gerätename, wenn du es [benannt hast](devices.md), sonst
   die IP-Adresse.
 - **Name**, der abgefragt wurde, in Kleinbuchstaben und ASCII-Form. Ein
   internationalisierter Name (mit Umlauten oder anderen Nicht-ASCII-Zeichen) erscheint
@@ -21,16 +21,16 @@ Jeder Eintrag zeigt:
   - **Cache** — aus dem lokalen Cache geliefert.
   - **Upstream** — bei deinen Upstream-Servern nachgefragt.
   - **Lokal** — von JustDNS selbst beantwortet.
-  - **Rewrite** — von einem deiner [Rewrites](rewrites(.md)) beantwortet.
+  - **Rewrite** — von einem deiner [Rewrites](rewrites.md) beantwortet.
   - **Geblockt** — von einem Filter gestoppt. Ein farbiges **Grund-Tag** sagt auf einen
     Blick warum, und das Aufklappen der Zeile zeigt den vollständigen
-    [Entscheidungs-Trace](decision-trace(.md)).
-- **Phishing** — hat die [Phishing-Erkennung](phishing(.md)) angeschlagen, trägt die
+    [Entscheidungs-Trace](decision-trace.md).
+- **Phishing** — hat die [Phishing-Erkennung](phishing.md) angeschlagen, trägt die
   Zeile direkt neben dem Namen eine Markierung: **gelb** für eine Warnung, **rot** für
   einen Block.
 - **Adressen**, auf die es auflöste (leer bei einem Block oder einem
   Nicht-Adress-Record).
-- **Server** — in einem [Hochverfügbarkeits](high-availability(.md))-Verbund zeigt ein
+- **Server** — in einem [Hochverfügbarkeits](high-availability.md)-Verbund zeigt ein
   kleines Abzeichen, welcher Knoten die Anfrage beantwortet hat, und zwar per
   **Hostname** (dem Host-Teil der Knoten-Adresse) statt einer kryptischen ID. Die Zeilen
   des eigenen Knotens sind gedämpft und als dieser Knoten markiert. Auf einer
@@ -53,7 +53,7 @@ im Live-Feed, und dort trifft sie auch den sprechenden Gerätenamen.
 - **Quelle** — Umschalter für Geblockt, Cache, Upstream, Lokal und Rewrite. Tippe einen
   oder mehrere an; mehrere zeigen alle davon.
 - **Phishing** — zeigt nur Einträge, bei denen die
-  [Phishing-Erkennung](phishing(.md)) angeschlagen hat: **Nur Treffer**, **Nur
+  [Phishing-Erkennung](phishing.md) angeschlagen hat: **Nur Treffer**, **Nur
   gewarnt** oder **Nur geblockt**. So findest du gezielt verdächtige Namen wie eine
   frisch registrierte Nachahmer-Domain — auch quer durch die ganze Historie.
 
@@ -63,8 +63,8 @@ Hinter **Mehr Filter** liegen die selteneren:
 - **Antwortcode** — NOERROR, NXDOMAIN, SERVFAIL, …
 - **Upstream-Server** — welcher Upstream-Server geantwortet hat (es erscheinen nur die, die zuletzt
   geantwortet haben).
-- **Gerät / Gruppe** — ein einzelnes [benanntes Gerät](devices(.md)) oder eine ganze
-  [Gruppe](policies(.md)). Es werden nur benannte Geräte angeboten; eine Gruppe trifft
+- **Gerät / Gruppe** — ein einzelnes [benanntes Gerät](devices.md) oder eine ganze
+  [Gruppe](policies.md). Es werden nur benannte Geräte angeboten; eine Gruppe trifft
   alle Geräte darin. Ein als Adressbereich (CIDR) definiertes Gerät trifft dabei jede
   beobachtete Adresse in seinem Bereich — nach derselben „spezifischstes Gerät hat Vorrang“-
   Zuordnung wie in der Gerätespalte.
@@ -91,7 +91,7 @@ Anfrage nach *„doubleclick“* über einen bestimmten Nachmittag.
 
 Klicke eine Zeile an, um sie aufzuklappen. Das Detail zeigt den Datensatz (Domain,
 Client, Typ, Antwortcode, Quelle, Antworten, aufgelöste Adressen, Dauer und die volle
-Zeit) und den [Entscheidungs-Trace](decision-trace(.md)). Bei einem geblockten Eintrag
+Zeit) und den [Entscheidungs-Trace](decision-trace.md). Bei einem geblockten Eintrag
 nennt es zusätzlich die **Liste** und die **Regel**, die den Namen heute trifft. Admins
 und Editoren bekommen direkt dort eine Ein-Klick-Korrektur: **Auf Freigabeliste setzen**
 für einen geblockten Namen, **Zur Blockliste hinzufügen** für einen, der durchkam. Sie
@@ -116,7 +116,7 @@ Anzahl Minuten ab jetzt, etwa die letzten 5 Minuten) und das **Format**:
 Jede Zeile enthält Zeit (ISO 8601 mit Zeitzone des Servers), Gerät (Name und IP), Domain,
 Typ, Entscheidung, Grund und Liste (wenn vorhanden), Antwortcode, Antwort-IPs, Upstream,
 Node und Dauer. Die Reihenfolge ist wie in der Tabelle: neueste zuerst. Im
-[Cluster](high-availability(.md)) enthält die Datei die Zeilen aller Nodes, die das Protokoll
+[Cluster](high-availability.md) enthält die Datei die Zeilen aller Nodes, die das Protokoll
 dieser Node kennt, mit der Node-Spalte.
 
 Standard ist das ungefilterte, komplette Protokoll des Zeitraums. Hast du gesucht oder
@@ -153,18 +153,18 @@ sagt der Dialog das und der Schnitt wird beim nächsten Abgleich nachgeholt.
 
 Der Knopf steht nur Administratoren und nur auf der Hauptnode zur Verfügung, wie die
 übrigen Clusterfunktionen. Gelöschte Anfragen sind endgültig weg, und mit ihnen das,
-was [Berichte](reports(.md)) und [Statistik](stats(.md)) aus diesem Zeitraum
+was [Berichte](reports.md) und [Statistik](stats.md) aus diesem Zeitraum
 errechnen. Löschst du **alles**, gehen auch die Gesamtzahlen auf der Übersicht auf null.
 
 Technisch: `POST /api/queries/purge` mit `keepDays` (0 löscht alles). Die Antwort nennt
 je Node, ob der Schnitt angekommen ist. Das Löschen läuft durch dieselbe Warteschlange
 wie die Aufbewahrung, in Zeitscheiben, und hält den Writer nie auf. Jeder Lauf steht im
-[Änderungsprotokoll](users-roles-mfa(.md)).
+[Änderungsprotokoll](users-roles-mfa.md).
 
 ## An- oder ausschalten
 
 Das Protokoll hängt davon ab, dass **Anfrageprotokoll** unter
-[Einstellungen](settings(.md)) aktiv ist. Das ist ein echter Schalter an der
+[Einstellungen](settings.md) aktiv ist. Das ist ein echter Schalter an der
 Aufzeichnung selbst: Schaltest du ihn aus, schreibt diese Node keine neuen Zeilen mehr
 — Live-Ansicht, Explorer und die Dashboard-Statistik bekommen dann keine neuen Einträge
 (das bereits Gespeicherte bleibt, bis die Aufbewahrung es entfernt). Wieder an, und die
@@ -177,7 +177,7 @@ die **Aufbewahrung** ein: wie viele Tage Verlauf behalten werden (1 bis 365, Sta
 Die **Live**-Ansicht zeigt nur die Anfragen, die **diese Node** beantwortet hat — ein
 schneller Strom des eigenen Verkehrs aus dem Speicher. Sobald du **filterst**, liest die
 Seite stattdessen die volle gespeicherte Historie, und im
-[Cluster](high-availability(.md)) spannt die über **jede** Node: jede Node holt die
+[Cluster](high-availability.md) spannt die über **jede** Node: jede Node holt die
 Einträge ihrer Partner, und ein **Server-Abzeichen** zeigt, welche Node die jeweilige
 Zeile beantwortet hat. Nutzt ein Gerät also eine andere Node für DNS, siehst du es hier
 nicht in der Live-Ansicht — filtere (oder öffne das Protokoll auf jener Node), dann
@@ -196,7 +196,7 @@ Protokolldatei beschädigt und lässt sich beim Start nicht öffnen, wird sie al
 `.wal` daneben) und ein frisches Protokoll gestartet, sodass die Node weiter DNS
 beantwortet; gelöscht wird nichts. Ein „Geblockt“-Eintrag hält die Kategorie und die konkrete Liste oder
 Regel fest, die traf (dieselbe Reihenfolge, die die
-[Richtlinien-Engine](policies(.md)) anwendet: zuerst Freigaben, dann deine eigene
+[Richtlinien-Engine](policies.md) anwendet: zuerst Freigaben, dann deine eigene
 Blockliste, Ad-hoc-Blocks von Gruppe und Gerät, deine Feeds, dann geblockte Dienste,
 der erste Treffer hat Vorrang). Weil Blocken und Rewriting vor dem Cache
 passieren, werden diese Quellen getrennt von Cache- und Upstream-Antworten
@@ -227,7 +227,7 @@ Partner und nie weiter zurück als das Aufbewahrungsfenster, bis zu 5.000 Zeilen
 Sync-Durchlauf. Übernommene Zeilen werden mit der Knoten-ID des Partners als Ursprung
 gespeichert, und eine bereits vorhandene Zeile wird nicht doppelt geschrieben. Der
 vollständige Entscheidungs-Trace bleibt auf der Node, die geantwortet hat (siehe
-[Entscheidungs-Trace](decision-trace(.md)#im-cluster)).
+[Entscheidungs-Trace](decision-trace.md#im-cluster)).
 
 **Das Server-Abzeichen** löst den Ursprung einer Zeile — die Knoten-ID, mit der die
 Cluster-Synchronisierung jeden übernommenen Eintrag markiert — zur Anzeigezeit zu einem Hostnamen

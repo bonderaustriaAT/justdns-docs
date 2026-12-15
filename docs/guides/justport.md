@@ -23,7 +23,7 @@ Admins, alle anderen sehen sie nur.
 Auf der Seite **JustPort** öffnet **+ Neue Kurzadresse** das Formular rechts.
 
 - **Name**: ein Wort aus Buchstaben, Ziffern und Bindestrich, zum Beispiel `kino`. Die
-  Endung `.justdns` hängt JustDNS selbst an, wie bei [JustHome](justhome(.md)).
+  Endung `.justdns` hängt JustDNS selbst an, wie bei [JustHome](justhome.md).
 - **Ziel**:
   - Webseite: `Adresse:Port` oder eine ganze URL, etwa `192.168.20.40:8096` oder
     `https://192.168.20.5:5001/app/`. Ohne Angabe gilt `http://`. Ein Pfad in der URL bleibt
@@ -85,7 +85,7 @@ hängt an den Eintrag eine eigene Domain samt Zertifikat:
 
 1. Bei **Wie willst du es öffnen?** **Eigene Domain mit HTTPS** wählen, dann ein
    **Zertifikat**: ein vorhandenes aus
-   [Zertifikate](certificates(.md)), ein [JustACME](justacme(.md))-Zertifikat oder
+   [Zertifikate](certificates.md), ein [JustACME](justacme.md)-Zertifikat oder
    **Neues Zertifikat anfordern (JustACME)**. Anfordern geht, sobald JustACME an ist und ein
    DNS-Anbieter mit API-Token hinterlegt ist (nur Admins). Ein JustACME-Zertifikat, das die
    Domain schon abdeckt, wird wiederverwendet statt doppelt bestellt.
@@ -97,7 +97,7 @@ hängt an den Eintrag eine eigene Domain samt Zertifikat:
 Was dann passiert:
 
 - JustDNS beantwortet die Domain selbst mit der IP dieser Node, wie die Kurzadresse. Die
-  Anfrage geht nie zu einem Upstream-Server, ein eigener [DNS-Rewrite](rewrites(.md)) ist nicht
+  Anfrage geht nie zu einem Upstream-Server, ein eigener [DNS-Rewrite](rewrites.md) ist nicht
   nötig, JustDNS legt den Namen intern an.
 - Der Browser verbindet sich auf Port 443, denselben Port wie JustHome. JustDNS wählt
   das Zertifikat anhand des Namens im TLS-Aufbau (SNI), die übrigen Namen behalten ihr eigenes
@@ -178,7 +178,7 @@ Die CA:
 
 - Eine CA je Cluster. Ein Schlüssel P-256, 10 Jahre gültig. Sie ist nicht auf bestimmte Namen
   beschränkt: Sie kann jeden Namen und IP-Adressen signieren, deshalb werden auch die erzeugten
-  Zertifikate des [Zertifikatsspeichers](certificates(.md)) daraus ausgestellt, und eine
+  Zertifikate des [Zertifikatsspeichers](certificates.md) daraus ausgestellt, und eine
   installierte CA deckt alles ab. Ihr Schlüssel bleibt auf den Nodes des Clusters (per HA
   synchronisiert) und ist nicht Teil der JustDNS-Backups.
 - Installiere sie deshalb nur auf deinen eigenen Geräten und schütze das Volume `/data` und
@@ -219,7 +219,7 @@ Zeilen, jede mit einer kurzen Zusammenfassung. Alles ist optional, ohne Änderun
 
 - **Alle** (Standard) oder **Nur bestimmte**. Bei **Nur bestimmte** trägst du IP-Adressen
   und Bereiche ein (`192.168.20.0/24`, `fd00::/64`) und wählst Gerätegruppen aus
-  [Geräte](devices(.md)). **Private Netze eintragen** fügt `10.0.0.0/8`, `172.16.0.0/12`,
+  [Geräte](devices.md). **Private Netze eintragen** fügt `10.0.0.0/8`, `172.16.0.0/12`,
   `192.168.0.0/16` und `fc00::/7` hinzu.
 - Ein Gerät zählt zu einer Gruppe, wenn es unter Geräte mit seiner IP eingetragen ist.
 - Alle anderen bekommen `403`. Das gilt für jede Anfrage an die Domain, auch für die
@@ -284,15 +284,15 @@ Port nötig: nimm dafür die Art **Sonstiges**.
 ## Namen, die schon vergeben sind
 
 - Jeder Name lässt sich nur einmal vergeben, auch nicht zusätzlich als JustHome-Portal.
-- Gibt es für die Adresse schon einen eigenen [DNS-Rewrite](rewrites(.md)), lehnt JustPort
+- Gibt es für die Adresse schon einen eigenen [DNS-Rewrite](rewrites.md), lehnt JustPort
   den Namen ab. Entsteht der Rewrite später, hat er Vorrang, und **Prüfung** zeigt eine Warnung.
 
 ## Cluster und Backup
 
-Die Kurzadressen gelten auf allen Nodes eines [Clusters](high-availability(.md)), jeder
+Die Kurzadressen gelten auf allen Nodes eines [Clusters](high-availability.md), jeder
 Eintrag wird einzeln synchronisiert. Webseiten-Namen zeigt jede Node auf ihre eigene IP. Die
 Einträge liegen in `justport.json` im Datenverzeichnis (änderbar mit
-`JUSTDNS_JUSTPORT_PATH`) und sind Teil des [Backups](backup(.md)). Eigene Domain und
+`JUSTDNS_JUSTPORT_PATH`) und sind Teil des [Backups](backup.md). Eigene Domain und
 Zertifikat stehen als optionale Felder `publicName` und `certId` bzw. `acmeOrderId` im
 Eintrag, ältere Dateien laden unverändert. Im Cluster wandern sie in einer eigenen Sammlung,
 ältere Nodes reichen sie unverändert weiter. Die Proxy-Einstellungen stehen im optionalen Feld

@@ -42,7 +42,7 @@ mit Ausweichen an dient sie als Reserve.
 Alle 30 Sekunden schickt JustDNS eine Testanfrage mit einem zufälligen Namen an die
 Root-Server, egal ob Ausweichen an oder aus ist. Eine einzelne kaputte Domain zählt dabei
 nicht als Ausfall. Scheitert die Testanfrage zweimal in Folge, erscheint auf der Seite
-**System & Diagnose** ([Anleitung](system-logs(.md))) ein Problem „recursive resolution
+**System & Diagnose** ([Anleitung](system-logs.md)) ein Problem „recursive resolution
 failing“, klappt sie wieder, „recursive resolution recovered“. Solange alles läuft, steht
 dort nichts.
 
@@ -67,8 +67,8 @@ anderem `.local`, `.lan`, `.home`, `.internal`, `home.arpa`, `fritz.box`, `local
 `100.64.0.0/10`).
 
 Sollen solche Namen ohne Ausweichen aufgelöst werden, etwa die Geräte deines Routers, richte dafür
-[Conditional Forwarding](conditional-forwarding(.md)) ein oder trage sie in
-[JustZone](justzone(.md)) ein. Beides greift vor der rekursiven Auflösung.
+[Conditional Forwarding](conditional-forwarding.md) ein oder trage sie in
+[JustZone](justzone.md) ein. Beides greift vor der rekursiven Auflösung.
 
 ## Was gleich bleibt
 
@@ -82,7 +82,7 @@ Sollen solche Namen ohne Ausweichen aufgelöst werden, etwa die Geräte deines R
 
 ## DNSSEC
 
-Ist die [DNSSEC-Validierung](dnssec(.md)) an, prüft JustDNS im rekursiven Modus die
+Ist die [DNSSEC-Validierung](dnssec.md) an, prüft JustDNS im rekursiven Modus die
 Signaturen selbst, ab dem eingebauten Root-Trust-Anchor. Ein Upstream-Ergebnis wird nur
 noch bei Anfragen übernommen, die beim Ausweichen die Upstream-Server beantworten. Eine Antwort
 mit ungültiger Signatur wird wie gewohnt als **Manipuliert** mit SERVFAIL abgewiesen, auch

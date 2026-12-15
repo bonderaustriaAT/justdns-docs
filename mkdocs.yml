@@ -23,7 +23,6 @@ theme:
         icon: material/brightness-4
         name: Helles Design
   features:
-    - navigation.instant
     - navigation.tabs
     - navigation.sections
     - navigation.top

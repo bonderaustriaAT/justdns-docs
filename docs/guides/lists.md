@@ -5,7 +5,7 @@ Hier entscheidest du, was JustDNS standardmäßig fürs ganze Netzwerk blockt un
 immer erlaubt werden soll. Öffne die Seite **Block- & Freigabelisten**.
 
 Alles hier setzt die **globale Vorgabe** — die Basis, die jedes Gerät bekommt. Für
-Ausnahmen bei einem Gerät oder einer Gruppe siehe [Richtlinien](policies(.md)).
+Ausnahmen bei einem Gerät oder einer Gruppe siehe [Richtlinien](policies.md).
 
 ## Die drei Dinge auf dieser Seite
 
@@ -99,7 +99,7 @@ unsere eigenen Listen); schalte einen an und JustDNS holt ihn sofort. Keiner ist
 standardmäßig an. Eine Filterleiste grenzt den Katalog nach Kategorie ein: *Werbung*,
 *Sicherheit*, *Threat-IPs*, *Telemetrie*, *Umgehung* und *Freigabe*. Die Listen für neu
 registrierte Domains (NRD) stehen nicht in diesem Katalog; sie werden auf der Seite
-[Phishing-Schutz](phishing(.md)) eingeschaltet.
+[Phishing-Schutz](phishing.md) eingeschaltet.
 
 Jeder Katalog-Eintrag zeigt ein **Fehlalarm-Risiko** (1 = vernachlässigbar … 5 = hoch),
 damit du vor dem Einschalten einschätzen kannst, wie aggressiv er ist. Einige Einträge
@@ -132,7 +132,7 @@ klappt.
 
 **Erst testen, dann übernehmen.** Jede Blockliste im Katalog und jedes per URL
 abonnierte Block-Feed trägt einen **Testen**-Knopf, der die Liste gegen dein eigenes
-[Protokoll](query-log(.md)) der letzten 24 Stunden oder 7 Tage misst, ohne etwas
+[Protokoll](query-log.md) der letzten 24 Stunden oder 7 Tage misst, ohne etwas
 einzuschalten. Er zeigt, wie viele Anfragen die Liste zusätzlich blocken würde,
 aufgeschlüsselt nach Gerät und nach Domain, und markiert Namen, die du ausdrücklich
 erlaubst und die sie trotzdem erwischen würde, damit du Wirkung und Kollateralschaden
@@ -155,7 +155,7 @@ Schad-Adresse zeigt.
   (z. B. `203.0.113.0/24`), eine pro Zeile, mit `#`-Kommentaren.
 - Der Katalog bringt **JustDNS Threat-IPs** mit, unsere eigene Liste von C2-, Dropper-
   und Malware-Adressen aus dem Honeypot-Netz (Empfohlen-Badge, nicht automatisch an).
-- Ein Treffer zählt im [Protokoll](query-log(.md)) als **Geblockt** mit dem Grund
+- Ein Treffer zählt im [Protokoll](query-log.md) als **Geblockt** mit dem Grund
   `threat-ip`, damit du einen Antwort-IP-Block von einem Namens-Block unterscheidest.
 
 Response-IP-Listen sind **global** (sie gelten für jedes Gerät) und decken aktuell
@@ -183,7 +183,7 @@ Blockliste einschalten oder eine eigene per URL hinzufügen.
 ## Gut zu wissen
 
 - Block- und Freigabe-Einträge, deine Abos und welche Katalog-Feeds an sind, stecken
-  alle in deinem [Backup](backup(.md)).
+  alle in deinem [Backup](backup.md).
 - Änderungen gelten live für neue Anfragen.
 
 ---
@@ -198,9 +198,9 @@ wie `example.com` behandelt; Teil-Wildcards wie `ads.*.com` nicht.
 **Auflösungs-Reihenfolge.** Zur Rebuild-Zeit verschmelzen deine manuellen
 Freigabe-Einträge und jeder aktive *Freigabe*-Feed zu einer Freigabe-Menge; deine
 manuellen Block-Einträge und jeder aktive *Block*-Feed werden zu Blockquellen. Die
-[Richtlinien-Engine](policies(.md)) prüft dann zuerst die Freigaben (eine Freigabe bricht
+[Richtlinien-Engine](policies.md) prüft dann zuerst die Freigaben (eine Freigabe bricht
 ab), dann die Blockquellen in fester Reihenfolge. Die erste treffende Blockquelle ist
-das, was das [Protokoll](query-log(.md)) als Grund nennt. Ein Response-IP-Block
+das, was das [Protokoll](query-log.md) als Grund nennt. Ein Response-IP-Block
 läuft **nach** dem Eintreffen der Antwort (aus Cache oder vom Upstream-Server), sodass ein Name,
 der die Block-Prüfung passiert, über seine aufgelöste Adresse trotzdem verworfen
 werden kann.
