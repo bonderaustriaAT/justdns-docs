@@ -1,6 +1,6 @@
 # Settings
 
-*A German version of this guide is in [settings.de.md](settings.de.md).*
+*A German version of this guide is in [settings.de.md](/guides/settings/).*
 
 The **Settings** page is where you set JustDNS's global behaviour — the baseline that
 applies to your whole network. (To make exceptions per device or group, see

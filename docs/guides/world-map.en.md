@@ -1,6 +1,6 @@
 # World map and watched networks
 
-*A German version of this guide is in [world-map.de.md](world-map.de.md).*
+*A German version of this guide is in [world-map.de.md](/guides/world-map/).*
 
 The [GeoIP feature](geoip.md) already tells you the country and network behind every answer.
 The world map turns that into a picture, and the watch list turns it into an action: you can

@@ -1,6 +1,6 @@
 # Richtlinien pro Gerät & Gruppe
 
-*Eine englische Fassung dieser Anleitung liegt in [policies.md](policies.md).*
+*Eine englische Fassung dieser Anleitung liegt in [policies.md](/en/guides/policies/).*
 
 Standardmäßig filtert JustDNS jedes Gerät im Netzwerk gleich. **Richtlinien** ändern
 das: Ein einzelnes Gerät oder eine ganze **Gruppe** von Geräten kann eigene Regeln
@@ -15,7 +15,7 @@ Verwaltet wird das alles auf der Seite **Geräte**.
   **aus**: nur für diesen Bereich. Auch global ausgeschaltete Abos stehen hier, damit
   du eine Liste nur für einen Bereich einschalten kannst. Freigabe-Feeds und
   IP-Blocklisten gelten immer für alle und erscheinen hier nicht.
-- **Welche [Dienste](blocked-services.de.md) geblockt sind**, mit denselben drei
+- **Welche [Dienste](blocked-services.md) geblockt sind**, mit denselben drei
   Zuständen.
 - **Immer erlauben** — bestimmte Domains werden hier nie geblockt, auch wenn eine
   Liste sie blocken würde.
@@ -23,7 +23,7 @@ Verwaltet wird das alles auf der Seite **Geräte**.
   nichts sie blocken würde.
 - **Länder beobachten / Netze (ASN) beobachten**: Antworten, die in eines davon
   auflösen, werden im Protokoll markiert und können eine Benachrichtigung auslösen. Nur eine
-  Markierung, sie blockt nichts (siehe [Weltkarte](world-map.de.md)).
+  Markierung, sie blockt nichts (siehe [Weltkarte](world-map.md)).
 
 Eine **Freigabe hat immer Vorrang vor einem Block**, überall. Steht ein Name auf einer
 „Immer erlauben“-Liste, wird er aufgelöst — Punkt.
@@ -40,7 +40,7 @@ Globale Vorgabe   ← Listen: gilt für alle
    Gerät           ← z. B. „Wohnzimmer-Tablet“
 ```
 
-- Die **globale Vorgabe** ist das, was du unter [Listen](lists.de.md) (deine Feed-Abos
+- Die **globale Vorgabe** ist das, was du unter [Listen](lists.md) (deine Feed-Abos
   und manuellen Einträge) festlegst.
 - Eine **Gruppe** erbt die globale Vorgabe und ändert nur, was abweicht.
 - Ein **Gerät** erbt seine Gruppe (oder, ohne Gruppe, die globale Vorgabe) und
@@ -48,7 +48,7 @@ Globale Vorgabe   ← Listen: gilt für alle
 
 Du gibst also nie alles neu ein — du stellst auf jeder Ebene nur den Unterschied
 ein. Ein Gerät ohne Gruppe und ohne eigene Regeln verhält sich wie der benannte
-[Bereich](devices.de.md#einen-ganzen-bereich-benennen), in dem es liegt, sofern dieser
+[Bereich](devices.md#einen-ganzen-bereich-benennen), in dem es liegt, sofern dieser
 eine Gruppe oder Regeln hat, und sonst wie die globale Vorgabe.
 
 ## Schritt für Schritt
@@ -66,7 +66,7 @@ Regeln zu geben.
 
 1. Öffne auf der Seite **Geräte** die Liste **Benannte & gesehene Geräte**, finde das
    Gerät und klick **Bearbeiten**. Nur benannte Geräte haben **Bearbeiten**; ein
-   unbenanntes Gerät zeigt stattdessen **Benennen** (siehe [Geräte](devices.de.md)),
+   unbenanntes Gerät zeigt stattdessen **Benennen** (siehe [Geräte](devices.md)),
    also benenne es zuerst.
 2. **Gruppe** — ordne das Gerät optional einer Gruppe zu.
 3. **Blocklisten** — jede Liste zeigt drei Knöpfe:
@@ -105,8 +105,8 @@ jedes Kindes der Gruppe zu. Änderst du die Gruppe einmal, folgt jedes Gerät da
   den Geräten nur per IPv4 als DNS-Server.
 - Eine Gruppe zu löschen löscht ihre Geräte nicht, sie verlieren nur die Zuordnung
   und behalten ihre eigenen Regeln auf der globalen Vorgabe.
-- [Zeitpläne](schedules.de.md) legen zeitabhängige Regeln über all das.
-- Alles hier steckt in deinem [Backup](backup.de.md).
+- [Zeitpläne](schedules.md) legen zeitabhängige Regeln über all das.
+- Alles hier steckt in deinem [Backup](backup.md).
 - Änderungen wirken sofort für neue Anfragen — nichts muss neu gestartet werden.
 
 ---
@@ -162,11 +162,11 @@ Freigabe-Einträgen von Gruppe und Gerät und denen jedes offenen Zeitplans, als
 schlägt eine Freigabe auf jeder Ebene einen Block auf jeder Ebene. Ein offener
 Pause-Zeitplan blockt alles, was nicht erlaubt ist.
 
-**Vor und nach der Richtlinie.** Ein [DNS-Rewrite](rewrites.de.md) wird beantwortet,
+**Vor und nach der Richtlinie.** Ein [DNS-Rewrite](rewrites.md) wird beantwortet,
 bevor die Richtlinie überhaupt gefragt wird, für jedes Gerät, und nie geblockt. Die
 Fehlersuch-Pause hebt jeden Block auf, lässt Rewrites aber unberührt. Nach dem
-Eintreffen der Antwort können [CNAME-Uncloaking](settings.de.md) und
-[Response-IP-Listen](lists.de.md#response-ip-listen-nach-antwort-adresse-blocken) sie
+Eintreffen der Antwort können [CNAME-Uncloaking](settings.md) und
+[Response-IP-Listen](lists.md#response-ip-listen-nach-antwort-adresse-blocken) sie
 noch verwerfen.
 
 **Warum der Cache trotzdem geteilt wird.** Blocken, Rewriting und Safe Search laufen

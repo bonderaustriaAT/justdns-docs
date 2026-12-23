@@ -1,6 +1,6 @@
 # JustConnect
 
-*Eine englische Fassung dieser Anleitung liegt in [justconnect.md](justconnect.md).*
+*Eine englische Fassung dieser Anleitung liegt in [justconnect.md](/en/guides/justconnect/).*
 
 JustConnect öffnet SSH-Sitzungen zu den Geräten in deinem Heimnetz direkt im Browser. JustDNS baut
 die SSH-Verbindung selbst auf und reicht das Terminal an den Browser weiter. Es gibt keine eigenen
@@ -13,6 +13,7 @@ Logins: Wer welches Gerät öffnen darf, legst du pro JustDNS-Benutzer fest.
 | **Gespeicherte Zugänge** | SSH-Schlüssel (erzeugen oder importieren) und Passwörter, verschlüsselt, nie wieder angezeigt |
 | **Host-Key-Prüfung** | der Fingerabdruck wird beim ersten Verbinden bestätigt, ein geänderter Key blockt |
 | **Zwei-Faktor-Anmeldung** | optional einmal TOTP beim Öffnen von JustConnect |
+| **Scripts** | Befehle auf mehreren Geräten gleichzeitig, auf Wunsch nach Zeitplan (nur Admins) |
 
 JustConnect spricht vorerst nur SSH.
 
@@ -25,7 +26,7 @@ Sitzung und nichts lässt sich ändern; gespeicherte Verbindungen bleiben erhalt
 ## Wer darf was
 
 JustConnect kennt nur die Benutzer aus JustDNS (siehe
-[Benutzer, Rollen und Zwei-Faktor-Anmeldung](users-roles-mfa.de.md)).
+[Benutzer, Rollen und Zwei-Faktor-Anmeldung](users-roles-mfa.md)).
 
 - **Admins** sehen und ändern alles außer privaten Verbindungen anderer, legen Ordner und geteilte Zugänge an und vergeben die Rechte.
 - Rechte gibt es **pro Ordner** und Benutzer, in drei Stufen:
@@ -46,7 +47,7 @@ Liste über den Stift neben dem Ordnernamen um; dort lässt sich ein leerer Ordn
 
 **Verbindung** rechts oben öffnet den Dialog. Trag unter **Gerät oder Adresse** eine IP oder einen
 Namen aus dem lokalen Netz ein. Beim Tippen schlägt JustConnect passende Einträge aus deiner
-Geräteliste und aus [JustPort](justport.de.md) vor; *… direkt verwenden* übernimmt genau das, was du
+Geräteliste und aus [JustPort](justport.md) vor; *… direkt verwenden* übernimmt genau das, was du
 getippt hast.
 
 Das Feld **Port** ist anfangs leer, 22 steht nur als Platzhalter da, weil SSH auch auf anderen Ports
@@ -122,20 +123,27 @@ Im Terminal stehen diese Tastenkuerzel zur Verfuegung:
 Rechtsklick auf markierten Text kopiert ihn in die Zwischenablage.
 Rechtsklick auf ein Wort markiert es.
 
+## Scripts
+
+Admins können Shell-Befehle auf mehreren Geräten gleichzeitig ausführen. Die Schaltfläche **Scripts**
+in der Kopfzeile öffnet die Verwaltung; die Ausgabe läuft je Host live mit. Ein Rechtsklick auf ein
+Gerät in der Liste bietet die angelegten Scripts für genau dieses Gerät an. Alles Weitere steht in
+[JustConnect Scripts](justconnect-scripts.md).
+
 ## Grenzen
 
 - Nur Adressen im lokalen Netz: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`
   und IPv6 `fc00::/7`. Ein Name muss auf eine solche Adresse auflösen.
 - Höchstens 8 offene Sitzungen pro Benutzer und 32 insgesamt.
 - Eine Sitzung ohne Eingabe wird nach einer Stunde geschlossen.
-- Es wird nichts aufgezeichnet. Das [Audit-Log](users-roles-mfa.de.md#das-audit-log-administratoren)
+- Es wird nichts aufgezeichnet. Das [Audit-Log](users-roles-mfa.md#das-audit-log-administratoren)
   vermerkt, wer eine Sitzung geöffnet oder beendet, Geräte, Ordner oder Zugänge geändert und einen
   Host-Key bestätigt oder entfernt hat.
 
 ## Backup und Hochverfügbarkeit
 
-Ein [Backup](backup.de.md) enthält JustConnect vollständig: Ordner, Verbindungen, Rechte,
+Ein [Backup](backup.md) enthält JustConnect vollständig: Ordner, Verbindungen, Rechte,
 vertraute Host-Keys sowie die gespeicherten Schlüssel und Passwörter. In einem
-[Cluster](high-availability.de.md) wird all das über den verschlüsselten Sync zwischen den Nodes auf
+[Cluster](high-availability.md) wird all das über den verschlüsselten Sync zwischen den Nodes auf
 jede Node übertragen, eine Verbindung funktioniert also von jeder Node aus. Eine Sitzung läuft immer
 auf der Node, an der du angemeldet bist.

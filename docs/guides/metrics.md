@@ -1,12 +1,12 @@
 # Prometheus-Metriken
 
-*Die englische Fassung dieses Leitfadens steht in [metrics.md](metrics.md).*
+*Die englische Fassung dieses Leitfadens steht in [metrics.md](/en/guides/metrics/).*
 
 JustDNS kann seine Betriebskennzahlen — Anfragezahlen, Cache- und Listengrößen,
 DNSSEC-Ergebnisse, Listener-Zustand und Latenz — unter **`GET /metrics`** im
 [Prometheus](https://prometheus.io/)-Textformat bereitstellen, sodass du sie in ein
 bestehendes Monitoring- und Alarmierungssystem einlesen kannst. Das ist das
-maschinenlesbare Gegenstück zur Seite [System & Diagnose](system-logs.de.md).
+maschinenlesbare Gegenstück zur Seite [System & Diagnose](system-logs.md).
 
 Der Endpunkt läuft über den **Web-Port** (denselben `8080` wie das Dashboard), ein
 zusätzlicher Port muss also nicht geöffnet werden.
@@ -123,13 +123,14 @@ Alle Namen tragen das Präfix `justdns_`.
 | `justdns_query_duration_ms{quantile}` | gauge | Median und 95. Perzentil der Bearbeitungszeit über den letzten Tag. |
 | `justdns_queries_by_type_total{type}` | counter | DNS-Anfragen nach Record-Typ (`A`/`AAAA`/`HTTPS`/`PTR`/`other`). |
 | `justdns_blocked_by_reason_total{reason}` | counter | Blockierte Anfragen nach Grund (`blocklist`/`phishing`/`threat_ip`). |
+| `justdns_blocked_by_list_total{list}` | counter | Blockierte Anfragen der letzten 24 Stunden je Liste (Abo-ID, `own` für die eigene Liste, `svc:…` für einen gesperrten Dienst; fehlt, solange keine Liste getroffen hat). |
 | `justdns_nrd_hits_total` | counter | Anfragen, die als neu registrierte Domains erkannt wurden. |
 | `justdns_resolver_queries_total{resolver}` | gauge | Antworten je Upstream-Server über den letzten Tag (bis zu 20 Upstream-Server; fehlt, solange kein Upstream-Server geantwortet hat). |
 | `justdns_resolver_duration_ms{resolver,quantile}` | gauge | Median/p95 der Bearbeitungszeit je Upstream über den letzten Tag. |
 
-Alle Werte gelten **je Node**: Im [Cluster](high-availability.de.md) fragst du jede Node
+Alle Werte gelten **je Node**: Im [Cluster](high-availability.md) fragst du jede Node
 ab. Anfragezähler und Latenzwerte stammen aus dem Protokoll, wachsen also nur, solange
-**Anfrageprotokoll** in den [Einstellungen](settings.de.md) eingeschaltet ist.
+**Anfrageprotokoll** in den [Einstellungen](settings.md) eingeschaltet ist.
 
 ---
 
@@ -154,5 +155,5 @@ Anfrage im Hot-Path und ist ein möglicher späterer Schritt.
 **Das Token.** Es wird in konstanter Zeit verglichen, ein falsches Token lässt sich
 also nicht über die Antwortzeit erraten. Der Endpunkt ist die einzige Stelle, an der
 die Version einem Aufrufer ohne Anmeldesitzung gezeigt wird — deshalb ist er
-abgesichert; das offene [`/api/health`](system-logs.de.md) lässt die Version bewusst
+abgesichert; das offene [`/api/health`](system-logs.md) lässt die Version bewusst
 weg.

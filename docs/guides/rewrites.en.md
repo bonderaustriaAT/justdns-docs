@@ -1,6 +1,6 @@
 # DNS rewrites & address objects
 
-*A German version of this guide is in [rewrites.de.md](rewrites.de.md).*
+*A German version of this guide is in [rewrites.de.md](/guides/rewrites/).*
 
 A **rewrite** tells JustDNS to answer a name itself, from a fixed address you choose,
 instead of asking the internet. It is how you point your own names at your own

@@ -1,6 +1,6 @@
 # Recursive resolution
 
-*A German version of this guide is in [recursive-dns.de.md](recursive-dns.de.md).*
+*A German version of this guide is in [recursive-dns.de.md](/guides/recursive-dns/).*
 
 Normally JustDNS forwards every query that is neither blocked nor cached to
 **upstream resolvers** (DNS4EU or Quad9, for example). With **recursive resolution**,

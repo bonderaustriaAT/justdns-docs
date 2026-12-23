@@ -1,6 +1,6 @@
 # Updating JustDNS
 
-*A German version of this guide is in [updates.de.md](updates.de.md).*
+*A German version of this guide is in [updates.de.md](/guides/updates/).*
 
 JustDNS checks for new releases on its own and, when one exists, shows it on the
 **System & diagnostics** page with the changelog and an **Update now** button.

@@ -1,6 +1,6 @@
 # JustDNS aktualisieren
 
-*Eine englische Fassung dieser Anleitung liegt unter [updates.md](updates.md).*
+*Eine englische Fassung dieser Anleitung liegt unter [updates.md](/en/guides/updates/).*
 
 JustDNS prüft selbstständig auf neue Versionen und zeigt eine neue Ausgabe auf der
 Seite **System & Diagnose** mit Änderungsprotokoll und einem **Jetzt aktualisieren**-Knopf
@@ -83,7 +83,7 @@ wieder ein und erstellt den Container damit neu. Die Karte meldet das Update dan
 fehlgeschlagen, mit einer Nachricht, auf welche Version zurückgerollt wurde. Verloren
 geht nichts: Datenträger und Sicherheits-Backup bleiben, wie sie waren.
 
-In einem [Hochverfügbarkeits](high-availability.de.md)-Cluster mit Hauptnode werden
+In einem [Hochverfügbarkeits](high-availability.md)-Cluster mit Hauptnode werden
 Updates von der Hauptnode aus verwaltet: Die Karte eines Followers weist darauf hin, und
 die Hauptnode kann einzelne Knoten oder den ganzen Cluster in sicherer Reihenfolge
 aktualisieren.
@@ -281,7 +281,7 @@ docker ps -a --filter name=updater
 
 Im LXC ohne Docker gilt alles oben Beschriebene sinngemäß, nur die Technik dahinter
 ist eine andere. Die Einrichtung steht unter
-[LXC ohne Docker](lxc.de.md), hier sind die Unterschiede beim Update:
+[LXC ohne Docker](lxc.md), hier sind die Unterschiede beim Update:
 
 - Die neue Version kommt aus den Dateien am Release, nicht aus der Registry. Ein Tag
   ohne passendes Archiv wird deshalb gar nicht erst angeboten.
@@ -364,7 +364,7 @@ dieselbe Override-Datei. Bei einem anonymen Volume kopiert es den Inhalt vorher 
 benannte Volume `justdns-keys`, ohne etwas zu überschreiben und mit Vergleich gegen das
 Original; ein Bind oder ein benanntes Volume wird nur festgeschrieben. Das alte Volume
 bleibt unberührt liegen. Einzelheiten und der Weg von Hand stehen in
-[Verschlüsselung im Ruhezustand](secrets-at-rest.de.md).
+[Verschlüsselung im Ruhezustand](secrets-at-rest.md).
 
 **Ein belegter Port kostet nur sich selbst.** Startet der neue Container nicht, weil einer
 der Ports auf dem Host schon vergeben ist, versucht es das Sidecar ohne genau diesen Port
@@ -438,7 +438,7 @@ des neuen Containers bauen kann, ob der Container nicht mit `--rm` gestartet wur
 auf dem Datenvolume mindestens 300 MB frei sind. Schlägt etwas fehl, hält das Update mit
 dem Grund an (Phase `failed`), und die laufende Version bleibt unberührt. Im Cluster lässt
 die Hauptnode diese Prüfung auf jeder Node laufen, bevor die erste aktualisiert wird,
-siehe [Hochverfügbarkeit](high-availability.de.md#den-ganzen-cluster-von-einer-node-aus-verwalten).
+siehe [Hochverfügbarkeit](high-availability.md#den-ganzen-cluster-von-einer-node-aus-verwalten).
 
 **Ein unterbrochenes Update wird fertig oder rollt sich selbst zurück.** Das Sidecar
 notiert jeden Schritt des Tauschs im eigenen Container (`/var/lib/justdns-updater`). Startet das Sidecar
@@ -496,6 +496,6 @@ erreichbar, zählt allein, ob der Tag in der Registry liegt. Solange das GitHub-
 erreicht ist, werden nur Tags angeboten, deren Build schon als erfolgreich bekannt ist.
 
 **Alles ist admin-only und auditiert.** Die `/api/update*`-Endpunkte erfordern die
-Admin-Rolle; das Starten eines Updates wird im [Audit-Log](users-roles-mfa.de.md#das-audit-log-administratoren)
+Admin-Rolle; das Starten eines Updates wird im [Audit-Log](users-roles-mfa.md#das-audit-log-administratoren)
 festgehalten. Das Aufräumen alter Images ist die eigene Hauswirtschaft des Sidecars
 und braucht keinen Endpunkt.

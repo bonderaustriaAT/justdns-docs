@@ -1,6 +1,6 @@
 # DNS-Rewrites & Adress-Objekte
 
-*Eine englische Fassung dieser Anleitung liegt in [rewrites.md](rewrites.md).*
+*Eine englische Fassung dieser Anleitung liegt in [rewrites.md](/en/guides/rewrites/).*
 
 Ein **Rewrite** sagt JustDNS, einen Namen selbst zu beantworten — aus einer festen
 Adresse, die du wählst — statt das Internet zu fragen. So zeigst du eigene Namen auf
@@ -52,7 +52,7 @@ Beim Anlegen oder Bearbeiten eines Rewrites wählst du unter **Zertifikat**, wel
 Zertifikat zum Dienst hinter dem Namen gehört:
 
 - **Kein Zertifikat** (Standard).
-- **Ein bestehendes**: gespeicherte Zertifikate und solche von [JustACME](justacme.de.md).
+- **Ein bestehendes**: gespeicherte Zertifikate und solche von [JustACME](justacme.md).
   Oben stehen die, die zum Namen passen, auch über eine Wildcard wie `*.example.com`.
   Passt eines nicht, weist der Dialog darauf hin.
 - **Neues Zertifikat anfordern**: legt in JustACME ein Zertifikat für die Namen an und holt
@@ -71,19 +71,19 @@ nicht ab, rot abgelaufen, fehlgeschlagen oder nicht mehr vorhanden.
 
 Das Zertifikat ändert die DNS-Antwort nicht. JustDNS hält es aktuell, auf das Zielgerät
 kommt es aber nicht von selbst. Ein verknüpftes Zertifikat lässt sich weder unter
-[Zertifikate](certificates.de.md) noch in JustACME löschen, solange ein Rewrite darauf zeigt.
+[Zertifikate](certificates.md) noch in JustACME löschen, solange ein Rewrite darauf zeigt.
 
-Im [Cluster](high-availability.de.md) gilt die Verknüpfung auf allen Nodes. Eine Node mit älterer
+Im [Cluster](high-availability.md) gilt die Verknüpfung auf allen Nodes. Eine Node mit älterer
 Version zeigt sie nicht an, reicht sie aber bei der Synchronisierung unverändert weiter.
 
 ## Gut zu wissen
 
-- Rewrites und Adress-Objekte sind Teil deines [Backups](backup.de.md).
+- Rewrites und Adress-Objekte sind Teil deines [Backups](backup.md).
 - Ein Rewrite beantwortet den exakten Namen (und ist eine lokale Antwort, also
   schnell und verlässt nie dein Netzwerk).
 - Ein Rewrite hat Vorrang vor jedem Block: Blocklisten, Dienste, Zeitpläne,
   Phishing-Schutz und die Fehlersuch-Pause berühren es nie.
-- Für Wildcards, TTL je Eintrag oder CNAME gibt es das Modul [JustZone](justzone.de.md).
+- Für Wildcards, TTL je Eintrag oder CNAME gibt es das Modul [JustZone](justzone.md).
   Ein Rewrite geht jeder Zone vor und eignet sich so als Ausnahme unter einer Wildcard.
 
 ---

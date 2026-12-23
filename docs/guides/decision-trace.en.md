@@ -1,6 +1,6 @@
 # Why a query was blocked (decision trace)
 
-*A German version of this guide is in [decision-trace.de.md](decision-trace.de.md).*
+*A German version of this guide is in [decision-trace.de.md](/guides/decision-trace/).*
 
 Every entry in the [query log](query-log.md) can tell you **why** JustDNS answered it the
 way it did. A coloured **reason tag** on the row names the cause at a glance, and opening

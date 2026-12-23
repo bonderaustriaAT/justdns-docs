@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # JustDNS auf dem Raspberry Pi
 
-*Eine englische Fassung dieser Anleitung liegt in [raspberry-pi.md](raspberry-pi.md).*
+*Eine englische Fassung dieser Anleitung liegt in [raspberry-pi.md](/en/guides/raspberry-pi/).*
 
 JustDNS läuft auf dem Raspberry Pi mit einem **64-bit-Betriebssystem** (arm64). Das
 Image ist dasselbe wie auf jedem anderen Server: Docker holt sich automatisch die
@@ -183,13 +183,13 @@ nach etwa einer halben Minute zusätzlich `healthy`. Bei Problemen hilft
 
 Öffne im Browser **http://192.168.1.10:8080** (deine Pi-Adresse). Der
 Einrichtungs-Assistent führt dich durch Admin-Konto, Upstream-Server und Aufbewahrung, siehe
-[Ersteinrichtung](setup.de.md). Auf einem Pi mit 1 GB RAM stell die
+[Ersteinrichtung](setup.md). Auf einem Pi mit 1 GB RAM stell die
 Protokoll-Aufbewahrung auf wenige Tage.
 
 Damit auch die nächsten Updates aus dem Beta-Kanal kommen: Auf der Seite *System &
 Diagnose* in der Update-Karte den **Update-Kanal** auf **Beta** stellen. Ist v0.54.0
 erschienen, kannst du ihn dort wieder auf **Stable** stellen, siehe
-[JustDNS aktualisieren](updates.de.md#update-kanal).
+[JustDNS aktualisieren](updates.md#update-kanal).
 
 ## 9. Geräte auf JustDNS umstellen
 
@@ -225,7 +225,7 @@ die Variante für ihre Architektur.
 - **SSD statt SD-Karte:** Das Protokoll schreibt laufend kleine Mengen. Eine SSD hält
   das ohne Weiteres aus, eine SD-Karte nutzt sich über die Jahre ab.
 - **Backup:** Unter *Einstellungen → Backup & Wiederherstellung* ein automatisches
-  Backup auf ein NAS einrichten, siehe [Backup](backup.de.md). Auf dem Pi geht das
+  Backup auf ein NAS einrichten, siehe [Backup](backup.md). Auf dem Pi geht das
   **nur per Samba/SMB**, NFS ist in der arm64-Version nicht enthalten. Sichere außerdem das
   Volume `justdns-keys` getrennt.
 - **Speicher:** Die Protokoll-Datenbank darf ein Viertel des RAM nutzen (128 bis 1024 MB,
@@ -234,7 +234,7 @@ die Variante für ihre Architektur.
   `JUSTDNS_DUCKDB_MEMORY_MB=192` ein und gib die Variable in der `docker-compose.yml`
   unter `environment` mit.
 - **Zwei Pis:** Für Ausfallsicherheit kannst du zwei Pis (oder einen Pi und einen
-  Server) zu einem Cluster verbinden, siehe [Hochverfügbarkeit](high-availability.de.md).
+  Server) zu einem Cluster verbinden, siehe [Hochverfügbarkeit](high-availability.md).
 
 ## Fehlerbehebung
 

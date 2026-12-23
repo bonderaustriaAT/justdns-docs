@@ -1,6 +1,6 @@
 # Browser-Härtung
 
-*Die englische Fassung dieses Leitfadens steht in [browser-hardening.md](browser-hardening.md).*
+*Die englische Fassung dieses Leitfadens steht in [browser-hardening.md](/en/guides/browser-hardening/).*
 
 Jede Seite und jede API-Antwort des Dashboards trägt einen Satz HTTP-Sicherheits-Header.
 Sie weisen den Browser an, das Dashboard streng zu behandeln: nur Code und Styles

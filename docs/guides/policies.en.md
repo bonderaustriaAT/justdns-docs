@@ -1,6 +1,6 @@
 # Per-device & per-group policies
 
-*A German version of this guide is in [policies.de.md](policies.de.md).*
+*A German version of this guide is in [policies.de.md](/guides/policies/).*
 
 By default JustDNS filters every device on your network the same way. **Policies**
 let you change that: a single device, or a whole **group** of devices, can get its

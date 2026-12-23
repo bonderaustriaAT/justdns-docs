@@ -1,6 +1,6 @@
 # Blocked services
 
-*A German version of this guide is in [blocked-services.de.md](blocked-services.de.md).*
+*A German version of this guide is in [blocked-services.de.md](/guides/blocked-services/).*
 
 Some things you want to block are not a single domain but a whole product — TikTok,
 YouTube, Netflix, a game store. Each of those reaches the internet over a handful of
@@ -11,11 +11,14 @@ domains that service relies on.
 ## The global catalogue
 
 Open the **Blocked services** page (under *Rules*, admin only). You get a card for
-every service in the catalogue, grouped into categories — social networks, video,
-messengers, gaming, music. Filter by category or search by name. The catalogue
-currently covers Facebook, Instagram, TikTok, X (Twitter), Snapchat, Reddit,
-Pinterest, YouTube, Netflix, Twitch, Disney+, WhatsApp, Telegram, Discord, Steam,
-Epic Games and Spotify.
+every service in the catalogue, grouped into categories. Filter by category or search
+by name.
+
+The catalogue covers **174 services in 17 categories**: social networks, video,
+messengers, gaming, music, streaming, shopping, news, gambling, dating, VPN, email,
+productivity, education, crypto, adult and **AI services**. Among them are Facebook,
+Instagram, TikTok, YouTube, Netflix, Discord, Steam and Spotify, and in the AI services
+category ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity and Midjourney.
 
 Flip a switch and that service is blocked for the **whole network** by default,
 straight away. Flip it back and it is allowed again. The counter at the top tells you

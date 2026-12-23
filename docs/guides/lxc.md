@@ -6,7 +6,7 @@ systemd-Dienst. Das spart die Docker-Schicht im Container, braucht kein
 Klick aus der Oberfläche.
 
 Wer Docker ohnehin einsetzt, nimmt besser den
-[Docker-Weg im LXC](installation.de.md#proxmox-lxc). Diese Anleitung ist für alle,
+[Docker-Weg im LXC](installation.md#proxmox-lxc). Diese Anleitung ist für alle,
 die im Container keinen Docker-Dienst wollen.
 
 ## Was du brauchst
@@ -14,7 +14,7 @@ die im Container keinen Docker-Dienst wollen.
 - Proxmox VE oder einen anderen LXC-Host
 - Eine Debian-Vorlage, Debian 13 oder neuer
 - 2 Kerne, 1 GB Arbeitsspeicher und 6 GB Platte, wie unter
-  [Hardware](installation.de.md#hardware) empfohlen. Es geht auch mit 1 Kern,
+  [Hardware](installation.md#hardware) empfohlen. Es geht auch mit 1 Kern,
   512 MB und 4 GB, dann ohne Zusatzmodule und mit kurzer Protokoll-Aufbewahrung.
 - Eine eigene IP für den Container
 
@@ -66,7 +66,7 @@ dann nennt es am Ende, was fehlt.
 
 Am Ende nennt das Skript die Adresse der Oberfläche. Öffne
 `https://<IP des Containers>:9443` und folge der
-[Ersteinrichtung](setup.de.md).
+[Ersteinrichtung](setup.md).
 
 ## Was wohin kommt
 
@@ -85,7 +85,7 @@ bekommt er über `CAP_NET_BIND_SERVICE`, nicht über Root-Rechte.
 
 Der Schlüssel liegt mit Absicht außerhalb des Datenverzeichnisses, damit ein
 Backup der Daten ihn nicht versehentlich mitnimmt. Mehr dazu unter
-[Verschlüsselte Daten](secrets-at-rest.de.md).
+[Verschlüsselte Daten](secrets-at-rest.md).
 
 ## Updates
 
@@ -107,7 +107,7 @@ JUSTDNS_WITH_UPDATER=no ./install.sh
 
 Dann meldet die Oberfläche nur noch, dass eine neue Version da ist.
 
-Weitere Einzelheiten stehen unter [Updates](updates.de.md).
+Weitere Einzelheiten stehen unter [Updates](updates.md).
 
 ## DHCP
 
@@ -145,7 +145,7 @@ systemctl restart justdns
 ## Backup
 
 Das automatische Backup auf eine NAS läuft wie im Container, über SMB oder NFS,
-siehe [Backup](backup.de.md). Beides ist nach der Installation sofort nutzbar: der
+siehe [Backup](backup.md). Beides ist nach der Installation sofort nutzbar: der
 Installer bringt `smbclient` mit, und die Bibliothek für NFS liegt im Archiv.
 
 Von Hand sicherst du drei Dinge:

@@ -1,6 +1,6 @@
 # Hochverfügbarkeit (Knoten-Mesh)
 
-*Eine englische Fassung dieser Anleitung liegt in [high-availability.md](high-availability.md).*
+*Eine englische Fassung dieser Anleitung liegt in [high-availability.md](/en/guides/high-availability/).*
 
 Ein einzelner JustDNS ist ein einzelner Ausfallpunkt: Startet er neu, aktualisiert
 er sich oder stürzt er ab, steht die Namensauflösung im Netz. Mit der
@@ -40,7 +40,7 @@ Alles, was du im Dashboard einstellst:
 - **Rewrites** — DNS-Rewrites und die Adressobjekte, auf die sie verweisen.
 - **Geräte und Gruppen** — benannte Geräte, ihre Gruppen und die Richtlinien je Ebene.
 - **Zeitpläne** — die wiederkehrenden Zeitfenster.
-- **Zertifikate** — der ganze [Zertifikatsspeicher](certificates.de.md),
+- **Zertifikate** — der ganze [Zertifikatsspeicher](certificates.md),
   **inklusive der privaten Schlüssel**, sodass ein Zertifikat, das du auf einem Knoten
   anlegst, hochlädst oder erneuerst, auf allen vorhanden ist (sein Schlüssel reist nur
   über diese authentifizierte Knoten-zu-Knoten-Synchronisierung, nie zu einem Gerät). Die
@@ -106,11 +106,12 @@ Dann auf **jedem** Knoten:
 1. **Öffne *Hochverfügbarkeit*** in der Seitenleiste (nur für Admins).
 2. **Schalte die Hochverfügbarkeit ein** (Schritt 1 des Assistenten).
 3. **Setze den gemeinsamen Schlüssel** (Schritt 2): ein langes, zufälliges Geheimnis
-   (mindestens 16 Zeichen). Er muss auf **jedem Knoten exakt gleich** sein; damit
+   (mindestens 32 Zeichen aus mindestens zwei Zeichenklassen: Groß, Klein, Ziffer,
+   Sonderzeichen). Er muss auf **jedem Knoten exakt gleich** sein; damit
    weisen sie sich gegenseitig aus. Alternativ pinnst du ihn über eine
    Umgebungsvariable (siehe unten). Wie auch immer du ihn setzt: Ein Knoten bewahrt ihn
    **im Ruhezustand verschlüsselt** auf, zusammen mit seinen übrigen Geheimnissen
-   (siehe [Verschlüsselung im Ruhezustand](secrets-at-rest.de.md)).
+   (siehe [Verschlüsselung im Ruhezustand](secrets-at-rest.md)).
 4. **Setze die eigene Adresse dieses Knotens** (Schritt 3) — die Web-Adresse, unter der
    die anderen Knoten ihn erreichen (z. B. `http://192.168.20.5:8080`). Sie ist aus der
    Adresse vorausgefüllt, über die du die Seite aufgerufen hast. Sie wird im Cluster
@@ -242,8 +243,9 @@ auch über eine offene `http`-Leitung im selben Netz. Der gemeinsame Schlüssel 
 damit das Kronjuwel: Wer ihn hat, kann denselben Schlüssel ableiten, den Snapshot lesen
 und verändern (und damit auch die Zwei-Faktor-Anmeldung aushebeln). Darum:
 
-- **Nutze einen langen, zufälligen Schlüssel** (mindestens 16 Zeichen; der Assistent
-  verlangt das). Ein kurzer oder erratbarer Schlüssel gibt die Credential-Datenbank preis.
+- **Nutze einen langen, zufälligen Schlüssel** (mindestens 32 Zeichen aus mindestens
+  zwei Zeichenklassen: Groß, Klein, Ziffer, Sonderzeichen; der Assistent verlangt das).
+  Ein kurzer oder erratbarer Schlüssel gibt die Credential-Datenbank preis.
 - **TLS ist jetzt optionale Härtung, keine Pflicht.** Die Nutzlast ist ohnehin
   verschlüsselt; eine HTTPS-Adresse des Partners legt nur eine zweite Schicht darüber.
 - **Den Schlüssel anzuzeigen verlangt dein Passwort.** **Schlüssel anzeigen** fragt nach
@@ -350,7 +352,7 @@ Darunter liegen Kennzahlen, die Synchronisierung je Node im 15-Minuten-Raster ü
 die Liste **Geräte je Node**, der Vergleich der Konfiguration je Bereich, die
 Verbindung zu jeder Node (Dauer der Synchronisierung, Uhr) und die Ereignisse des
 Clusters. Laufzeit, Container-RAM, Festplatte und Updater je Node stehen auf der Seite
-[Zustand](health.de.md).
+[Zustand](health.md).
 
 Unter **Werkzeuge**:
 
@@ -366,7 +368,7 @@ Unter **Werkzeuge**:
 
 Das Cluster-Update liegt auf der Hauptnode unter **System & Diagnose** (**Cluster
 aktualisieren**). Muss der Updater einer Node einmal von Hand erneuert werden (ein alter
-Updater von vor v0.56.0 oder gar keiner), zeigt die Seite [Zustand](health.de.md) auf der
+Updater von vor v0.56.0 oder gar keiner), zeigt die Seite [Zustand](health.md) auf der
 Hauptnode das für jede Node, mit dem Befehl zum Kopieren. Den Befehl per SSH auf dem Host dieser Node ausführen; der Hinweis verschwindet,
 sobald der neue Updater läuft. Die Hauptnode aktualisiert einen Follower nach dem anderen
 und sich selbst zuletzt.
@@ -408,7 +410,7 @@ Knoten nutzen können. Zwei gängige Wege:
 Hostnamen, etwa `dns1.home.example` und `dns2.home.example`. Die Zertifikate werden im
 Cluster synchronisiert, Hostname und Zertifikatsauswahl bleiben je Node. Browser nehmen
 nur eine DoH-URL und weichen nicht aus; wie du unter Windows 11 echtes Ausweichen
-bekommst, steht unter [Verschlüsseltes Client-DNS](encrypted-dns.de.md). DoH nicht
+bekommst, steht unter [Verschlüsseltes Client-DNS](encrypted-dns.md). DoH nicht
 hinter einen Reverse Proxy stellen.
 
 **Dashboard hinter einem Reverse Proxy.** Jede Node hat ihr eigenes Dashboard, lege

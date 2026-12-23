@@ -1,10 +1,10 @@
 # Einstellungen
 
-*Eine englische Fassung dieser Anleitung liegt in [settings.md](settings.md).*
+*Eine englische Fassung dieser Anleitung liegt in [settings.md](/en/guides/settings/).*
 
 Auf der Seite **Einstellungen** legst du JustDNS' globales Verhalten fest — die Basis,
 die für dein ganzes Netzwerk gilt. (Für Ausnahmen pro Gerät oder Gruppe siehe
-[Richtlinien](policies.de.md).) Änderungen werden einen Moment nach der Eingabe
+[Richtlinien](policies.md).) Änderungen werden einen Moment nach der Eingabe
 automatisch gespeichert, auf Basis der zuletzt gespeicherten Einstellungen; gesendet
 wird nur, was du geändert hast, sodass ein Speichern nie andere Einstellungen
 zurücksetzt.
@@ -23,7 +23,7 @@ Upstream-Server.
   mehr als ein JustDNS betreibst. Nur Anzeige; wirkt sich nicht auf die Filterung aus.
   Standard: JustDNS.
 - **Zeitzone für Zeitpläne**: die Zeitzone, in der die Fenster der
-  [Zeitpläne](schedules.de.md) ausgewertet werden. Standard: UTC.
+  [Zeitpläne](schedules.md) ausgewertet werden. Standard: UTC.
 - **Sichere Suche erzwingen**: Google, YouTube, Bing und DuckDuckGo netzweit auf ihre
   gefilterten Endpunkte zwingen. Standardmäßig aus.
 - **CNAME-Cloaking entlarven**: eine Anfrage blocken, wenn der Name selbst erlaubt
@@ -43,12 +43,12 @@ Upstream-Server.
   technischen Hinweis.
 
 > Geblockt wird nur über hinterlegte Listen, ohne Liste wird alles aufgelöst. Deine
-> Blocklisten und Feed-Abos stehen unter [Listen](lists.de.md).
+> Blocklisten und Feed-Abos stehen unter [Listen](lists.md).
 
 ## Modul-Webserver
 
-Der gemeinsame Webserver auf Port 80 und 443, über den [JustHome](justhome.de.md) seine
-Seiten und [JustPort](justport.de.md) seinen Reverse-Proxy ausliefert.
+Der gemeinsame Webserver auf Port 80 und 443, über den [JustHome](justhome.md) seine
+Seiten und [JustPort](justport.md) seinen Reverse-Proxy ausliefert.
 
 - **IPv4 dieser Node** und **IPv6 dieser Node**: die Adresse, mit der diese Node ihre
   Modul-Namen beantwortet. Wird beim Einrichten selbst erkannt; eintragen musst du sie
@@ -56,7 +56,7 @@ Seiten und [JustPort](justport.de.md) seinen Reverse-Proxy ausliefert.
 - **Hinter eigenem Reverse-Proxy**: diese Node liefert dann nur HTTP aus und vertraut den
   Headern `X-Forwarded-Host` und `X-Forwarded-For`. Nur einschalten, wenn wirklich ein
   Proxy davor steht.
-- **Zertifikat**: welches Zertifikat aus dem [Speicher](certificates.de.md) auf Port 443
+- **Zertifikat**: welches Zertifikat aus dem [Speicher](certificates.md) auf Port 443
   ausgeliefert wird. Ohne Auswahl nimmt JustDNS das Standard-Zertifikat.
 
 Im Cluster bleibt die Adresse je Node lokal, die Zertifikatsauswahl wird geteilt.
@@ -66,14 +66,14 @@ Im Cluster bleibt die Adresse je Node lokal, die Zertifikatsauswahl wird geteilt
 **Backup herunterladen** speichert die ganze Konfiguration in eine verschlüsselte
 Datei, **Aus Backup wiederherstellen** holt eine zurück, und **Automatisches
 Backup** kopiert Backups nach Zeitplan auf eine Freigabe. Siehe
-[Backup & Wiederherstellung](backup.de.md).
+[Backup & Wiederherstellung](backup.md).
 
 ## Benachrichtigungen
 
 **Benachrichtigungen senden** schickt Webhook-Benachrichtigungen (generisches JSON, ntfy, Slack,
 Discord oder Telegram) bei **Node ausgefallen / wieder da**, **Update verfügbar**,
 **Zertifikat läuft bald ab**, **Geräte-Traffic-Spike** und **Beobachtetes Land/Netz
-kontaktiert**. Siehe [Benachrichtigungen](notifications.de.md).
+kontaktiert**. Siehe [Benachrichtigungen](notifications.md).
 
 ## Module
 
@@ -82,14 +82,14 @@ Die Schalter für alle Module liegen im eigenen Reiter **Module → Übersicht**
 Zuschaltbare Funktionspakete, die ruhen, bis du sie einschaltest. Das Modul
 **Privatsphäre** macht geräteübergreifende Tracking-Profile sichtbar und kann
 DNS-Rauschen gegen Profiling erzeugen; eingeschaltet verlinkt es auf seine Seite.
-Siehe [Privacy-Dashboard](privacy-trackers.de.md). Das Modul **Conditional Forwarding** leitet Zonen und Netze an eigene DNS-Server weiter; eingeschaltet erscheint seine Seite im Menü. Siehe [Conditional Forwarding](conditional-forwarding.de.md). Das Modul **JustHome** baut Startseiten fürs Heimnetz unter eigener Adresse. Siehe [JustHome](justhome.de.md). Das Modul **JustPort** gibt Diensten im Heimnetz kurze Namen wie `kino.justdns` statt IP und Port. Siehe [JustPort](justport.de.md). Das Modul **JustZone** beantwortet eigene Zonen mit Wildcards, TTL je Eintrag und CNAME. Siehe [JustZone](justzone.de.md). Das Modul **JustACME** holt Zertifikate von Let's Encrypt oder ZeroSSL per DNS-01 und erneuert sie, Auto-Erneuern pro Zertifikat schaltbar. Siehe [JustACME](justacme.de.md).
+Siehe [Privacy-Dashboard](privacy-trackers.md). Das Modul **Conditional Forwarding** leitet Zonen und Netze an eigene DNS-Server weiter; eingeschaltet erscheint seine Seite im Menü. Siehe [Conditional Forwarding](conditional-forwarding.md). Das Modul **JustHome** baut Startseiten fürs Heimnetz unter eigener Adresse. Siehe [JustHome](justhome.md). Das Modul **JustPort** gibt Diensten im Heimnetz kurze Namen wie `kino.justdns` statt IP und Port. Siehe [JustPort](justport.md). Das Modul **JustZone** beantwortet eigene Zonen mit Wildcards, TTL je Eintrag und CNAME. Siehe [JustZone](justzone.md). Das Modul **JustACME** holt Zertifikate von Let's Encrypt oder ZeroSSL per DNS-01 und erneuert sie, Auto-Erneuern pro Zertifikat schaltbar. Siehe [JustACME](justacme.md).
 
 ## Upstream-Server
 
 - **Selbst auflösen**: **Rekursiv auflösen** fragt die Root-Server und die zuständigen
   Nameserver selbst, statt an Upstream-Server weiterzuleiten. **Bei Fehlern auf
   Upstream-Server ausweichen** (standardmäßig aus) lässt die Upstream-Server unten einspringen, wenn
-  die eigene Auflösung scheitert. Siehe [Rekursive Auflösung](recursive-dns.de.md).
+  die eigene Auflösung scheitert. Siehe [Rekursive Auflösung](recursive-dns.md).
 - **Eigene Upstream-Server verwenden**: schalte dies an, um eigene Upstream-Server statt der
   Profil-Server zu nutzen. Jeder Eintrag hat eine Übertragungsart (Klartext-DNS,
   DNS-over-TLS (DoT) oder DNS-over-HTTPS (DoH)):
@@ -122,7 +122,7 @@ Siehe [Privacy-Dashboard](privacy-trackers.de.md). Das Modul **Conditional Forwa
 
 - **Deine Geräte → JustDNS**: deine Geräte erreichen JustDNS über
   **DNS-over-TLS (DoT)** und **DNS-over-HTTPS (DoH)**, mit **Hostname** und je einem
-  Zertifikat. Siehe [Verschlüsseltes Client-DNS](encrypted-dns.de.md).
+  Zertifikat. Siehe [Verschlüsseltes Client-DNS](encrypted-dns.md).
 - **JustDNS → Upstream-Server**: **Upstream verschlüsseln** spricht mit deinen
   Upstream-Servern über DNS-over-TLS statt Klartext-DNS, sodass deine Anfragen unterwegs
   privat sind. Standardmäßig an.
@@ -146,7 +146,7 @@ Siehe [Privacy-Dashboard](privacy-trackers.de.md). Das Modul **Conditional Forwa
 - **IPv6 (AAAA-Antworten)**: ob JustDNS AAAA-(IPv6-)Anfragen beantwortet.
   Standardmäßig aus, Geräte nutzen dann IPv4.
 - **Metrics-Token (Prometheus)**: das Token, das `GET /metrics` einschaltet. Siehe
-  [Prometheus-Metriken](metrics.de.md).
+  [Prometheus-Metriken](metrics.md).
 
 ## Cache
 
@@ -170,11 +170,11 @@ Siehe [Privacy-Dashboard](privacy-trackers.de.md). Das Modul **Conditional Forwa
 *Expertenmodus.*
 
 - **Anfrageprotokoll**: ob JustDNS jede Anfrage aufzeichnet (nötig für die Seite
-  [Protokoll](query-log.de.md) und die Statistik). Standardmäßig an.
+  [Protokoll](query-log.md) und die Statistik). Standardmäßig an.
 - **Aufbewahrung**: wie viele Tage Verlauf behalten werden (1 bis 365, Standard 7),
   bevor alte Einträge entfernt werden.
 - **Aktiv-Fenster**: wie lange ein Gerät nach seiner letzten Anfrage auf der Seite
-  [Geräte](devices.de.md) noch als „aktiv“ gilt (in Minuten, Standard 5).
+  [Geräte](devices.md) noch als „aktiv“ gilt (in Minuten, Standard 5).
 
 ---
 

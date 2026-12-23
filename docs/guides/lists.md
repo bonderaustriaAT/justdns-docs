@@ -1,12 +1,12 @@
 # Block- & Freigabelisten
 
-*Eine englische Fassung dieser Anleitung liegt in [lists.md](lists.md).*
+*Eine englische Fassung dieser Anleitung liegt in [lists.md](/en/guides/lists/).*
 
 Hier entscheidest du, was JustDNS standardmäßig fürs ganze Netzwerk blockt und was
 immer erlaubt werden soll. Öffne die Seite **Block- & Freigabelisten**.
 
 Alles hier setzt die **globale Vorgabe** — die Basis, die jedes Gerät bekommt. Für
-Ausnahmen bei einem Gerät oder einer Gruppe siehe [Richtlinien](policies.de.md).
+Ausnahmen bei einem Gerät oder einer Gruppe siehe [Richtlinien](policies.md).
 
 ## Die drei Dinge auf dieser Seite
 
@@ -100,7 +100,7 @@ unsere eigenen Listen); schalte einen an und JustDNS holt ihn sofort. Keiner ist
 standardmäßig an. Eine Filterleiste grenzt den Katalog nach Kategorie ein: *Werbung*,
 *Sicherheit*, *Threat-IPs*, *Telemetrie*, *Umgehung* und *Freigabe*. Die Listen für neu
 registrierte Domains (NRD) stehen nicht in diesem Katalog; sie werden auf der Seite
-[Phishing-Schutz](phishing.de.md) eingeschaltet.
+[Phishing-Schutz](phishing.md) eingeschaltet.
 
 Jeder Katalog-Eintrag zeigt ein **Fehlalarm-Risiko** (1 = vernachlässigbar … 5 = hoch),
 damit du vor dem Einschalten einschätzen kannst, wie aggressiv er ist. Einige Einträge
@@ -133,7 +133,7 @@ klappt.
 
 **Erst testen, dann übernehmen.** Jede Blockliste im Katalog und jedes per URL
 abonnierte Block-Feed trägt einen **Testen**-Knopf, der die Liste gegen dein eigenes
-[Protokoll](query-log.de.md) der letzten 24 Stunden oder 7 Tage misst, ohne etwas
+[Protokoll](query-log.md) der letzten 24 Stunden oder 7 Tage misst, ohne etwas
 einzuschalten. Er zeigt, wie viele Anfragen die Liste zusätzlich blocken würde,
 aufgeschlüsselt nach Gerät und nach Domain, und markiert Namen, die du ausdrücklich
 erlaubst und die sie trotzdem erwischen würde, damit du Wirkung und Kollateralschaden
@@ -156,7 +156,7 @@ Schad-Adresse zeigt.
   (z. B. `203.0.113.0/24`), eine pro Zeile, mit `#`-Kommentaren.
 - Der Katalog bringt **JustDNS Threat-IPs** mit, unsere eigene Liste von C2-, Dropper-
   und Malware-Adressen aus dem Honeypot-Netz (Empfohlen-Badge, nicht automatisch an).
-- Ein Treffer zählt im [Protokoll](query-log.de.md) als **Geblockt** mit dem Grund
+- Ein Treffer zählt im [Protokoll](query-log.md) als **Geblockt** mit dem Grund
   `threat-ip`, damit du einen Antwort-IP-Block von einem Namens-Block unterscheidest.
 
 Response-IP-Listen sind **global** (sie gelten für jedes Gerät) und decken aktuell
@@ -184,7 +184,7 @@ Blockliste einschalten oder eine eigene per URL hinzufügen.
 ## Gut zu wissen
 
 - Block- und Freigabe-Einträge, deine Abos und welche Katalog-Feeds an sind, stecken
-  alle in deinem [Backup](backup.de.md).
+  alle in deinem [Backup](backup.md).
 - Änderungen gelten live für neue Anfragen.
 
 ---
@@ -199,9 +199,9 @@ wie `example.com` behandelt; Teil-Wildcards wie `ads.*.com` nicht.
 **Auflösungs-Reihenfolge.** Zur Rebuild-Zeit verschmelzen deine manuellen
 Freigabe-Einträge und jeder aktive *Freigabe*-Feed zu einer Freigabe-Menge; deine
 manuellen Block-Einträge und jeder aktive *Block*-Feed werden zu Blockquellen. Die
-[Richtlinien-Engine](policies.de.md) prüft dann zuerst die Freigaben (eine Freigabe bricht
+[Richtlinien-Engine](policies.md) prüft dann zuerst die Freigaben (eine Freigabe bricht
 ab), dann die Blockquellen in fester Reihenfolge. Die erste treffende Blockquelle ist
-das, was das [Protokoll](query-log.de.md) als Grund nennt. Ein Response-IP-Block
+das, was das [Protokoll](query-log.md) als Grund nennt. Ein Response-IP-Block
 läuft **nach** dem Eintreffen der Antwort (aus Cache oder vom Upstream-Server), sodass ein Name,
 der die Block-Prüfung passiert, über seine aufgelöste Adresse trotzdem verworfen
 werden kann.
@@ -229,27 +229,33 @@ nur, wenn er diese Prüfungen besteht:
   abgelehnt, die letzte gute Kopie bleibt in Gebrauch.
 - **Starker Schwund:** ein Feed, der mehr als 1.000 Regeln hatte und jetzt weniger als
   ein Zehntel davon liefert, wird ebenso abgelehnt.
-- **Größenlimit:** ein Feed über 64 MiB scheitert mit einem Fehler, statt abgeschnitten
-  zu werden; ein einzelner Download darf höchstens 120 Sekunden dauern.
+- **Zeitlimit:** ein einzelner Download darf höchstens 120 Sekunden dauern. Eine
+  Größengrenze gibt es nicht, auch sehr große Listen werden vollständig gelesen.
 - **Unveränderter Feed:** ein identischer Download lässt den Cache unberührt und löst
   keinen Rebuild aus.
 
 Ein abgelehnter oder fehlgeschlagener Download markiert die Zeile des Feeds mit
-**Aktualisierung fehlgeschlagen**, während die letzte gute Kopie weiterarbeitet.
+**Aktualisierung fehlgeschlagen**, während die letzte gute Kopie weiterarbeitet. Der Grund
+steht direkt daneben in der Zeile: bei einer Fehlerantwort der HTTP-Status mit der URL,
+sonst getrennt benannt als Zeitüberschreitung, DNS-Fehler (Host nicht gefunden),
+TLS-Fehler oder Verbindungsfehler. Hat der Download keine einzige Regel ergeben, nennt
+die Meldung die Anzahl der gelesenen Zeilen.
 
 **Abruf-Schutz (SSRF).** Feed-URLs ruft die Node selbst ab, daher verweigert JustDNS
 Ziele im Link-Local-Bereich (inklusive der Cloud-Metadaten-Adresse `169.254.169.254`
 und IPv6 `fe80::/10`), bekannte Cloud-Metadaten-Endpunkte, die unspezifizierte und
 die Broadcast-Adresse. Ein Hostname wird aufgelöst und jede Adresse geprüft, erneut
 bei den tatsächlich angewählten Adressen. Loopback und private LAN-Adressen bleiben
-erlaubt, damit ein selbst gehosteter Mirror funktioniert. Weiterleitungen werden nicht
-verfolgt: ein Feed, der umleitet, scheitert, und du trägst stattdessen seine
-endgültige URL ein.
+erlaubt, damit ein selbst gehosteter Mirror funktioniert. Weiterleitungen folgt JustDNS bis
+zu fünf Mal, und jedes Ziel durchläuft dieselbe Prüfung. Beim Abruf schickt JustDNS einen
+eigenen User-Agent mit, damit CDNs die Anfrage nicht mit **403** abweisen.
 
 **Parsing.** Domain-Feeds akzeptieren bloße Domains, hosts-Zeilen (die Adresse fällt
 weg, jeder folgende Name bleibt, `localhost`, `localhost.localdomain` und
-`broadcasthost` werden übersprungen) und `||domain^`-Regeln. Zeilen mit Pfad, Port,
-Option oder Teil-Wildcard werden übersprungen, damit eine kaputte Zeile nie zu einer
-zu breiten Regel wird. IP-Blocklisten akzeptieren einzelne IPv4-Adressen und
+`broadcasthost` werden übersprungen) und `||domain^`-Regeln. Dazu kommen die erweiterten
+Adblock-Regeln, abonnierte Listen werden automatisch darauf geparst, siehe
+[Erweiterte Adblock-Syntax](extended-syntax.md). Zeilen mit Pfad, Port oder
+Teil-Wildcard werden übersprungen, damit eine kaputte Zeile nie zu einer zu breiten
+Regel wird. IP-Blocklisten akzeptieren einzelne IPv4-Adressen und
 IPv4-CIDR-Bereiche (`/0` bis `/32`); Zeilen, die mit `#`, `;` oder `!` beginnen, sind
 Kommentare.

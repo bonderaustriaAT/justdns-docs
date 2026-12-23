@@ -1,6 +1,6 @@
 # JustACME
 
-*Eine englische Fassung dieser Anleitung liegt in [justacme.md](justacme.md).*
+*Eine englische Fassung dieser Anleitung liegt in [justacme.md](/en/guides/justacme/).*
 
 JustACME holt echte Zertifikate von **Let's Encrypt** oder **ZeroSSL** und erneuert sie selbst.
 Die Prüfung läuft über **DNS-01**: JustACME setzt über die API deines DNS-Anbieters kurz einen
@@ -8,7 +8,7 @@ TXT-Eintrag unter `_acme-challenge.<name>`, die CA liest ihn, danach räumt Just
 weg. Dafür muss JustDNS nicht aus dem Internet erreichbar sein, und auch Wildcards wie
 `*.home.example.com` funktionieren.
 
-Die geholten Zertifikate landen im [Zertifikatsspeicher](certificates.de.md). Dort wählst du sie
+Die geholten Zertifikate landen im [Zertifikatsspeicher](certificates.md). Dort wählst du sie
 wie jedes andere Zertifikat für DoT, DoH, den Modul-Webserver oder das Dashboard über HTTPS aus.
 
 ## Einschalten
@@ -101,7 +101,7 @@ zone "example.com" {
 3. Klappt das, das Zertifikat bearbeiten und auf **Let's Encrypt** umstellen. JustACME holt dann
    gleich das echte Zertifikat.
 4. Unter **Zertifikate** das neue Zertifikat für DoT, DoH, den Modul-Webserver oder das
-   [Dashboard über HTTPS](certificates.de.md#dashboard-über-https) wählen.
+   [Dashboard über HTTPS](certificates.md#dashboard-über-https) wählen.
 
 ### ZeroSSL
 
@@ -139,8 +139,8 @@ Eintrag an Ort und Stelle ersetzt, und alles, was ihn ausgewählt hat, arbeitet 
 
 ### Aus Rewrites und Zonen
 
-Im Dialog eines [DNS-Rewrites](rewrites.de.md#zertifikat-verknüpfen) oder eines
-[JustZone](justzone.de.md)-Eintrags gibt es **Neues Zertifikat anfordern**. Das legt hier ein
+Im Dialog eines [DNS-Rewrites](rewrites.md#zertifikat-verknüpfen) oder eines
+[JustZone](justzone.md)-Eintrags gibt es **Neues Zertifikat anfordern**. Das legt hier ein
 Zertifikat mit den Namen des Eintrags an (Let's Encrypt, automatisch erneuern) und holt es
 sofort. Ist nur ein DNS-Anbieter mit API-Token hinterlegt, wird er genommen, sonst wählst du
 einen aus. Deckt ein vorhandener JustACME-Eintrag die Namen schon ab, auch über eine Wildcard,
@@ -162,8 +162,8 @@ Formular. Neue Zertifikate starten mit **an**.
 Schlägt eine Bestellung fehl, steht der Grund in der Zeile, etwa ein fehlender TXT-Eintrag oder
 ein abgelehnter Token. JustACME versucht es mit wachsendem Abstand erneut: nach einer Stunde,
 dann zwei, vier und so weiter bis höchstens einmal am Tag. Beim ersten Fehlschlag kommt eine
-[Benachrichtigung](notifications.de.md), wenn Benachrichtigungen an sind und
-*Zertifikat läuft bald ab* gewählt ist. Jeder Versuch steht im [Systemprotokoll](system-logs.de.md)
+[Benachrichtigung](notifications.md), wenn Benachrichtigungen an sind und
+*Zertifikat läuft bald ab* gewählt ist. Jeder Versuch steht im [Systemprotokoll](system-logs.md)
 unter *Zertifikate & TLS*.
 
 ## Konto
@@ -175,7 +175,7 @@ Der Zustand ist **Bereit**, **Nicht geprüft**, **Fehler** oder **Zugangsdaten f
 - **Jetzt prüfen** legt das Konto sofort bei der CA an oder fragt es ab. Lehnt die CA ab, etwa
   weil EAB Key-ID und HMAC-Key nicht zusammenpassen, steht ihre Antwort in der Kachel. Prüfen
   und Anfordern laufen nur auf der Hauptnode, jede Prüfung steht im
-  [Audit-Log](users-roles-mfa.de.md) (`acme.account.check`).
+  [Audit-Log](users-roles-mfa.md) (`acme.account.check`).
 - **ZeroSSL EAB Key-ID und HMAC-Key**: aus dem ZeroSSL-Dashboard unter *Developer*. Nur für
   ZeroSSL nötig. Der HMAC-Key wird verschlüsselt gespeichert und nicht wieder angezeigt.
   **Speichern und prüfen** speichert und prüft gleich. Neue Zugangsdaten legen ein neues
@@ -188,7 +188,7 @@ Zertifikat, bei Let's Encrypt zwei.
 
 ## Cluster
 
-Mit [Hochverfügbarkeit](high-availability.de.md) bestellt und erneuert nur die **Hauptnode**.
+Mit [Hochverfügbarkeit](high-availability.md) bestellt und erneuert nur die **Hauptnode**.
 Anbieter, Zertifikate, Konto und Schlüssel werden auf alle Nodes synchronisiert, die fertigen
 Zertifikate kommen über die Synchronisierung des Zertifikatsspeichers dorthin. Auf den anderen Nodes ist
 die Seite nur lesbar. Wird eine andere Node zur Hauptnode, erneuert ab dann diese. In einem Cluster ohne
@@ -198,7 +198,7 @@ dann darum, eine Hauptnode festzulegen.
 ## Backup
 
 Anbieter, die Liste der Zertifikate, Konto und alle Schlüssel sind Teil des
-[Backups](backup.de.md). Die geholten Zertifikate selbst sind es wie der ganze
+[Backups](backup.md). Die geholten Zertifikate selbst sind es wie der ganze
 Zertifikatsspeicher nicht: Nach einer Wiederherstellung auf einer frischen Maschine holt
 JustACME sie von selbst neu. Die Datei liegt unter `/data/justacme.json`
 (`JUSTDNS_JUSTACME_PATH`) und ist verschlüsselt.

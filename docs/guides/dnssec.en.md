@@ -1,6 +1,6 @@
 # DNSSEC validation
 
-*A German version of this guide is in [dnssec.de.md](dnssec.de.md).*
+*A German version of this guide is in [dnssec.de.md](/guides/dnssec/).*
 
 **DNSSEC** is the signature system that lets a resolver check that a DNS answer
 really came from the zone it claims to, unaltered on the way. Without it, anyone

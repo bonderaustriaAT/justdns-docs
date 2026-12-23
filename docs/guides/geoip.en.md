@@ -1,6 +1,6 @@
 # Country and network of answers (GeoIP)
 
-*A German version of this guide is in [geoip.de.md](geoip.de.md).*
+*A German version of this guide is in [geoip.de.md](/guides/geoip/).*
 
 Every time JustDNS answers a lookup it already knows the addresses the name resolved to.
 With a GeoIP database loaded, it also shows **which country and which network (ASN)** each

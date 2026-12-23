@@ -1,9 +1,9 @@
 # Zertifikate
 
-*Eine englische Fassung dieser Anleitung findest du in [certificates.md](certificates.md).*
+*Eine englische Fassung dieser Anleitung findest du in [certificates.md](/en/guides/certificates/).*
 
 Mehrere JustDNS-Funktionen liefern TLS aus: die verschlüsselten Client-Endpunkte
-[DoT und DoH](encrypted-dns.de.md) und die HTTPS-Seite des
+[DoT und DoH](encrypted-dns.md) und die HTTPS-Seite des
 Modul-Webservers. Statt dass jede ihr eigenes Zertifikat mitträgt,
 hält JustDNS einen zentralen **Zertifikatsspeicher** — einen benannten Katalog, den
 du an einer Stelle verwaltest und dann überall dort **auswählst**, wo ein
@@ -12,7 +12,7 @@ Zertifikat gebraucht wird, ohne erneuten Upload.
 Du findest ihn unter **System → Zertifikate** (nur Admins).
 
 JustDNS stellt ein Zertifikat aus der eigenen JustDNS-CA aus, speichert eines, das du anderswo
-bezogen hast, oder holt mit dem Modul [JustACME](justacme.de.md) echte Zertifikate von
+bezogen hast, oder holt mit dem Modul [JustACME](justacme.md) echte Zertifikate von
 Let's Encrypt oder ZeroSSL und erneuert sie selbst.
 
 ## Was ein gespeichertes Zertifikat ist
@@ -32,7 +32,7 @@ Drei Typen:
   JustPort oder JustHome sie zeigen, ist es dieselbe, erkennbar am Fingerabdruck.
   Lade diese CA einmal herunter und installiere sie auf
   jedem Gerät, das der Verbindung vertrauen soll (die Schritte je Plattform stehen in
-  der [Anleitung zum verschlüsselten DNS](encrypted-dns.de.md)). Wie die
+  der [Anleitung zum verschlüsselten DNS](encrypted-dns.md)). Wie die
   JustPort-Zertifikate gilt es so lange, wie es öffentlich maximal erlaubt ist (jetzt
   200 Tage, ab 2027-03-15 100 Tage, ab 2029-03-15 47 Tage). JustDNS erneuert es
   selbst, wenn noch ein Drittel der Laufzeit übrig ist, und behält Name, Id,
@@ -43,7 +43,7 @@ Drei Typen:
   bereitstellst, etwa von einer internen Firmen-CA oder über einen externen
   ACME-Client bezogen. Geräte, die dieser Ausstellerin bereits vertrauen, brauchen
   keine weitere Einrichtung.
-- **JustACME**: von [JustACME](justacme.de.md) bei Let's Encrypt oder ZeroSSL geholt
+- **JustACME**: von [JustACME](justacme.md) bei Let's Encrypt oder ZeroSSL geholt
   und von dort aus erneuert. Jeder Browser und jedes Gerät vertraut ihm ohne
   Einrichtung.
 
@@ -96,7 +96,7 @@ JustACME verwaltet, entfernst du auf der Seite JustACME. Der Speicher behält
 immer mindestens ein Zertifikat.
 Ein JustACME-Zertifikat ohne Eintrag dort widerruft **Löschen** zuerst bei der CA, die es
 ausgestellt hat. Ist die CA nicht erreichbar, bietet der Dialog **Ohne Widerruf löschen** an.
-Ein Zertifikat, das mit einem [DNS-Rewrite](rewrites.de.md#zertifikat-verknüpfen) oder
+Ein Zertifikat, das mit einem [DNS-Rewrite](rewrites.md#zertifikat-verknüpfen) oder
 einem JustZone-Eintrag verknüpft ist, lässt sich ebenfalls nicht löschen; die Spalte
 **Genutzt von** zeigt dann Rewrite oder JustZone.
 
@@ -112,7 +112,7 @@ einen Knopf zum Öffnen. Ein erneuertes Zertifikat übernimmt der Port von selbs
 Dashboard wird also sofort über HTTPS mit dem selbstsignierten Standard-Zertifikat
 ausgeliefert. Beim ersten Aufruf zeigt der Browser eine Zertifikatswarnung; einmal
 akzeptieren, oder das Zertifikat durch ein vertrauenswürdiges ersetzen (hochgeladen oder
-per [JustACME](justacme.de.md)), dann verschwindet die Warnung.
+per [JustACME](justacme.md)), dann verschwindet die Warnung.
 
 **Bestehende Installationen**, die vor diesem Standard eingerichtet wurden, behalten
 ihre aktuelle Einstellung. Zum Umstellen die Zertifikate-Seite öffnen, ein Zertifikat
@@ -139,7 +139,7 @@ unten). Ältere Nodes behalten ihre eigene Einstellung, bis sie aktualisiert sin
 
 **Hinter einem eigenen Reverse-Proxy** leitest du im Proxy auf Port `8080` dieser Node
 weiter (HTTP) oder auf `9443` (HTTPS mit dem Zertifikat dieser Node). Nicht auf 80 oder
-443, dort liegt der [Modul-Webserver](settings.de.md) für JustHome und JustPort. Schickt
+443, dort liegt der [Modul-Webserver](settings.md) für JustHome und JustPort. Schickt
 der Proxy `X-Forwarded-Proto: https` mit, leitet JustDNS nicht noch einmal um. Die
 Ersteinrichtung wird durch einen Proxy abgelehnt, bis `JUSTDNS_TRUST_PROXY_SETUP=true`
 gesetzt ist.
@@ -156,7 +156,7 @@ den Container neu an. Wer über das Dashboard aktualisiert, bekommt den Port bei
 Update von selbst dazu; das Sidecar legt den Container dafür auch im Leerlauf einmal
 neu an, sobald der Port auf dem Host frei ist, und trägt ihn bei Compose zusätzlich in
 die Override-Datei ein, sofern er in der Compose-Datei noch nicht steht. Mehr dazu unter
-[Updates](updates.de.md).
+[Updates](updates.md).
 
 ## CA herunterladen
 
@@ -221,7 +221,7 @@ Material. DoT und DoH halten ihre in den Encrypted-DNS-Einstellungen (`dotCertId
 benannte gelöscht wurde.
 
 **Hochverfügbarkeit.** Der **Zertifikatsspeicher wird clusterweit geteilt**
-([Cluster](high-availability.de.md)): Ein Zertifikat, das du auf einem Knoten
+([Cluster](high-availability.md)): Ein Zertifikat, das du auf einem Knoten
 anlegst, hochlädst oder erneuerst, wird auf jeden anderen Knoten übertragen —
 **inklusive privatem Schlüssel** —, sodass eine Speicher-Id überall dasselbe
 Zertifikat meint. (Das Schlüsselmaterial reist nur über den eigenen,
@@ -233,6 +233,6 @@ ein Zertifikat auf einem Knoten, verschwindet es bei der nächsten Synchronisier
 
 **Private Schlüssel und Backups.** Schlüssel werden nur für den Eigentümer
 lesbar geschrieben (`0600`) und sind **nicht** in einer
-[Konfigurations-Backup](backup.de.md) enthalten — ein Backup trägt die
+[Konfigurations-Backup](backup.md) enthalten — ein Backup trägt die
 Auswahlen, nicht die private Identität des Servers. Nach dem Wiederherstellen auf
 einer frischen Maschine die Zertifikate neu erzeugen oder hochladen.

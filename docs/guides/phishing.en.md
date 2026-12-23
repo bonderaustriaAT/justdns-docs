@@ -1,6 +1,6 @@
 # Phishing protection
 
-*A German version of this guide is in [phishing.de.md](phishing.de.md).*
+*A German version of this guide is in [phishing.de.md](/guides/phishing/).*
 
 Block lists work by membership: if a name is on the list, it is blocked. Against
 targeted **phishing** that barely helps. A freshly registered lookalike domain —

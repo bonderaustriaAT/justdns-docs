@@ -1,6 +1,6 @@
 # Land und Netz der Antworten (GeoIP)
 
-*Eine englische Fassung dieses Leitfadens ist in [geoip.md](geoip.md).*
+*Eine englische Fassung dieses Leitfadens ist in [geoip.md](/en/guides/geoip/).*
 
 Jedes Mal, wenn JustDNS eine Anfrage beantwortet, kennt es bereits die Adressen, zu denen
 der Name aufgelöst wurde. Mit einer geladenen GeoIP-Datenbank zeigt es zusätzlich, in
@@ -23,7 +23,7 @@ einer weiteren Stelle zu werden, die mitschaut.
   Historie hat keinen Geo-Index).
 - **Im Privatsphäre-Dashboard** gruppiert der Abschnitt **Wohin telefonieren deine
   Geräte** die Ziele deines gesamten Netzwerks im gewählten Zeitraum nach Land und Netz –
-  die aktivsten zuerst, mit einer [Weltkarte](world-map.de.md) darüber.
+  die aktivsten zuerst, mit einer [Weltkarte](world-map.md) darüber.
 
 Am DNS-Dienst selbst ändert sich nichts, und das Protokoll wird nicht größer – Land und Netz
 werden beim Lesen des Protokolls und des Dashboards ermittelt. Die Datenbankdateien werden

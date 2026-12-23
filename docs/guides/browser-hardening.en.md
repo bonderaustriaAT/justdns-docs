@@ -1,6 +1,6 @@
 # Browser hardening
 
-*A German version of this guide is in [browser-hardening.de.md](browser-hardening.de.md).*
+*A German version of this guide is in [browser-hardening.de.md](/guides/browser-hardening/).*
 
 Every page and every API response the dashboard serves carries a set of HTTP security
 headers. They tell the browser to treat the dashboard strictly: run only code and styles

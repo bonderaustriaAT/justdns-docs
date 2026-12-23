@@ -1,6 +1,6 @@
 # Home Assistant
 
-*A German version of this guide is in [home-assistant.de.md](home-assistant.de.md).*
+*A German version of this guide is in [home-assistant.de.md](/guides/home-assistant/).*
 
 The **JustDNS integration for Home Assistant** shows your JustDNS figures in Home
 Assistant and lets you control it from dashboards and automations: queries and blocks of

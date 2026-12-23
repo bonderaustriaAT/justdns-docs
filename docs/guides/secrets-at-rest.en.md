@@ -1,6 +1,6 @@
 # Encryption at rest
 
-*A German version of this guide is in [secrets-at-rest.de.md](secrets-at-rest.de.md).*
+*A German version of this guide is in [secrets-at-rest.de.md](/guides/secrets-at-rest/).*
 
 JustDNS keeps a few secrets on its data volume: the account list (password hashes,
 TOTP secrets, recovery codes), the settings with their secret parts (a notification

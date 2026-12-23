@@ -1,6 +1,6 @@
 # Health
 
-*A German version of this guide sits next to it: [health.de.md](health.de.md).*
+*A German version of this guide sits next to it: [health.de.md](/guides/health/).*
 
 The **Health** page (in the menu under *Settings*, admins only) shows how each node is
 doing right now: DNS, container RAM, disk, version and updater. Without a cluster it

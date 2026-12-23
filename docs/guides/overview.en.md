@@ -1,6 +1,6 @@
 # The overview
 
-*A German version of this guide is in [overview.de.md](overview.de.md).*
+*A German version of this guide is in [overview.de.md](/guides/overview/).*
 
 The **Overview** is the home screen — a live dashboard of what your DNS is doing
 right now and over the last day. Apart from pausing protection, you don't configure
@@ -20,7 +20,9 @@ anything here; it's the pulse of the system.
 - **Day clock** (see below): the last 24 hours as a ring, one ray per hour or quarter
   hour.
 - **Busiest devices** and **Most blocked**: for the last 24 hours or for the period
-  you picked in the clock, by name if you have [named the devices](devices.md).
+  you picked in the clock, by name if you have [named the devices](devices.md). Without
+  a name of your own, the PTR name that
+  [conditional forwarding](conditional-forwarding.md) asked the router for is shown.
 - **Recently resolved**: the latest queries with device and how each was answered,
   with a link to the full log.
 - **Figures line**: total queries, blocked, share from the cache and how many devices

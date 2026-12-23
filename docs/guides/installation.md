@@ -1,5 +1,7 @@
 # Installation
 
+*Eine englische Fassung dieser Anleitung liegt in [installation.md](/en/guides/installation/).*
+
 JustDNS läuft auf einem Linux-Server, in einer VM, in einem LXC-Container oder auf
 einem Raspberry Pi. In den meisten Fällen über Docker; das Image ist fertig gebaut
 und multi-arch (`linux/amd64`, `linux/arm64`). In einem Debian-LXC geht es auch
@@ -13,7 +15,7 @@ ganz ohne Docker, als systemd-Dienst.
 | **Raspberry Pi** | Pi 3B+ / 4 / 5 (64-bit) | [Raspberry-Pi-Anleitung](raspberry-pi.md) |
 | **Unraid** | Unraid-Server (Community Apps) | [Unraid](#unraid) |
 | **Proxmox LXC** | Proxmox VE, mit Docker im Container | [Proxmox LXC](#proxmox-lxc) |
-| **LXC ohne Docker** | Debian-LXC, ohne Docker-Dienst | [LXC-Anleitung](lxc.de.md) |
+| **LXC ohne Docker** | Debian-LXC, ohne Docker-Dienst | [LXC-Anleitung](lxc.md) |
 | **Synology / QNAP** | NAS mit Docker-Unterstützung | [NAS](#synology--qnap) |
 
 ## Docker Compose (empfohlen)
@@ -29,7 +31,17 @@ docker compose up -d
 ```
 
 Danach im Browser `https://<IP>:9443` öffnen. Der Einrichtungs-Assistent führt
-durch die ersten Schritte — siehe [Ersteinrichtung](setup.md).
+durch die ersten Schritte, siehe [Ersteinrichtung](setup.md).
+
+Die mitgelieferte Compose-Datei nutzt `network_mode: host`: der Container teilt sich
+den Netzwerk-Stack des Hosts, Port-Mappings entfallen, und im Protokoll steht die
+echte Adresse jedes Geräts, bei IPv4 wie bei IPv6. Brauchst du stattdessen den
+Bridge-Modus, nimm `network_mode` heraus und aktiviere die auskommentierten `ports`.
+Dann sieht JustDNS als Absender die Adresse des Docker-Gateways statt der des Geräts.
+
+Reine IPv6-Geräte erreichen JustDNS, sobald du unter Einstellungen **IPv6 empfangen**
+einschaltest; dann binden alle Listener auf `[::]`. Siehe
+[Einstellungen](settings.md).
 
 Alle Details zu Volumes, Ports und Optionen stehen in der
 [Docker-Anleitung](docker.md).
@@ -58,7 +70,7 @@ Das Template liegt in
 ## Proxmox LXC
 
 Im LXC gibt es zwei Wege. Mit Docker im Container, wie hier beschrieben, oder ganz
-ohne Docker als systemd-Dienst, siehe [LXC ohne Docker](lxc.de.md). Ohne Docker
+ohne Docker als systemd-Dienst, siehe [LXC ohne Docker](lxc.md). Ohne Docker
 braucht es kein `nesting`, weniger Arbeitsspeicher und keinen zweiten Dienst im
 Container; mit Docker bleibt alles so, wie du es von anderen Containern kennst.
 
@@ -84,10 +96,14 @@ Auf einer NAS mit Docker-Unterstützung (Synology DSM 7.2+, QNAP Container Stati
 3. Zwei Volumes mounten: `/data` und `/keys`
 4. Container starten und `https://<NAS-IP>:9443` öffnen
 
+Die NAS-Oberflächen legen den Container im Bridge-Netz an. Im Protokoll steht dann
+die Adresse des Docker-Gateways statt der des Geräts. Bietet deine NAS ein
+Host-Netzwerk an, wähle es, dann stimmen die Client-IPs.
+
 ## Voraussetzungen
 
 - **Betriebssystem**: Linux (amd64 oder arm64), 64-bit
-- **Docker**: Engine 20.10+ mit Compose-Plugin (entfällt bei [LXC ohne Docker](lxc.de.md))
+- **Docker**: Engine 20.10+ mit Compose-Plugin (entfällt bei [LXC ohne Docker](lxc.md))
 - **Netzwerk**: Port 53 (DNS) muss frei sein
 
 ### Hardware

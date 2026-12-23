@@ -1,6 +1,6 @@
 # Schedules
 
-*A German version of this guide is in [schedules.de.md](schedules.de.md).*
+*A German version of this guide is in [schedules.de.md](/guides/schedules/).*
 
 Policies in JustDNS normally apply **around the clock**. **Schedules** add the
 missing dimension — **time**. A schedule is a recurring weekly window (a set of

@@ -1,6 +1,6 @@
 # Statistics
 
-*Die deutsche Fassung dieses Leitfadens steht in [stats.de.md](stats.de.md).*
+*Die deutsche Fassung dieses Leitfadens steht in [stats.de.md](/guides/stats/).*
 
 The **Statistics** page shows DNS analytics and trends for the selected period at a
 glance: query volume, cache ratio, blocks, upstream queries, latency, the busiest
@@ -47,12 +47,19 @@ Note for clusters: older nodes do not deliver the new values yet. For those node
 interface falls back to 0, so the timelines show flat zero lines and the key figures
 show 0 until the node has been updated.
 
-## Query types
+## The three donut cards
 
-Distribution of DNS queries by record type (A, AAAA, HTTPS, PTR, etc.)
-as horizontal bars, sorted by frequency.
+**Query types**, **Block reasons** and **Block lists** sit side by side, each as a donut
+with a legend next to it. The legend gives colour, name and share in percent per entry.
+Hover a segment or a legend row and the others step back while the centre of the donut
+shows the name and the share. A card without data shows the empty-range notice instead.
 
-## Block reasons
+### Query types
+
+Distribution of DNS queries by record type (A, AAAA, HTTPS, PTR, etc.), the eight most
+frequent ones.
+
+### Block reasons
 
 Breakdown of blocked queries by category:
 
@@ -60,6 +67,13 @@ Breakdown of blocked queries by category:
 - **Phishing**: detected by phishing protection.
 - **Threat IP**: the resolved address was on an IP blocklist.
 - **Warning**: phishing protection only warned, the answer was delivered.
+
+### Block lists
+
+Which list produced how many hits in the selected range, the eight largest. Subscribed
+lists and blocked services appear with their name, your own blocks under **Own list**. A
+list without a name shows its shortened id; the full value appears when you rest on the
+row.
 
 ## Top blocked domains / Top clients
 

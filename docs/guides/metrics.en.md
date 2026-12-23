@@ -1,6 +1,6 @@
 # Prometheus metrics
 
-*A German version of this guide is in [metrics.de.md](metrics.de.md).*
+*A German version of this guide is in [metrics.de.md](/guides/metrics/).*
 
 JustDNS can expose its operational figures — query counts, cache and list sizes,
 DNSSEC verdicts, listener state and latency — at **`GET /metrics`** in the
@@ -123,6 +123,7 @@ All names carry a `justdns_` prefix.
 | `justdns_query_duration_ms{quantile}` | gauge | Median and 95th-percentile handling time over the last day. |
 | `justdns_queries_by_type_total{type}` | counter | DNS queries handled, by record type (`A`/`AAAA`/`HTTPS`/`PTR`/`other`). |
 | `justdns_blocked_by_reason_total{reason}` | counter | Blocked queries, by reason category (`blocklist`/`phishing`/`threat_ip`). |
+| `justdns_blocked_by_list_total{list}` | counter | Blocked queries over the last 24 hours, per list (subscription id, `own` for your own list, `svc:…` for a blocked service; absent while no list has matched). |
 | `justdns_nrd_hits_total` | counter | Queries flagged as newly registered domains. |
 | `justdns_resolver_queries_total{resolver}` | gauge | Answers per upstream over the last day (up to 20 upstreams; absent while no upstream has answered). |
 | `justdns_resolver_duration_ms{resolver,quantile}` | gauge | Per-upstream median/p95 handling time over the last day. |

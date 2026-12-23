@@ -1,6 +1,6 @@
 # Ersteinrichtung
 
-*Eine englische Fassung dieser Anleitung liegt in [setup.md](setup.md).*
+*Eine englische Fassung dieser Anleitung liegt in [setup.md](/en/guides/setup/).*
 
 Beim ersten Öffnen von JustDNS läuft ein kurzer **Einrichtungs-Assistent**. Er legt
 deinen Admin-Login an und bringt DNS zum Laufen, sodass du das Dashboard sofort nutzen
@@ -9,15 +9,15 @@ kannst. Du siehst ihn nur einmal — bei einer frischen Installation ohne Konto.
 ## Bevor du startest
 
 Erreiche JustDNS im Browser (die Adresse der Maschine oder des Containers, auf dem es
-läuft). Hast du schon ein [Backup](backup.de.md) aus einer anderen Installation,
+läuft). Hast du schon ein [Backup](backup.md) aus einer anderen Installation,
 halte die Backup-Datei (`.jdbak`) und ihr Passwort bereit — der Assistent kann
 daraus wiederherstellen.
 
 Öffne den Assistenten direkt aus deinem lokalen Netz. Die Ersteinrichtung wird nur von
 einer lokalen oder privaten Adresse angenommen und über einen Reverse Proxy (eine
 Anfrage mit Weiterleitungs-Headern) abgelehnt, außer der Container läuft mit
-`JUSTDNS_TRUST_PROXY_SETUP=true`. Siehe [JustDNS in Docker betreiben](../docker.md#security)
-(Englisch).
+`JUSTDNS_TRUST_PROXY_SETUP=true`. Siehe
+[JustDNS in Docker betreiben](docker.md#sicherheit).
 
 Oben im Assistenten liegt ein Sprachumschalter, du kannst ihn also auf Deutsch oder
 Englisch durchlaufen.
@@ -29,9 +29,14 @@ Englisch durchlaufen.
 - **Backup einspielen**: Einstellungen, Listen, Rewrites, Adressobjekte, Geräte,
   Gruppen, Zeitpläne, Benutzerkonten und JustConnect aus einer Backup-Datei
   zurückholen.
+- **Aus Pi-hole oder AdGuard übernehmen** *(Beta)*: Listen, Regeln und Geräte aus einer
+  vorhandenen Installation holen, live über deren API oder aus einer Exportdatei. Vor
+  dem Schreiben siehst du eine Vorschau und kannst Bereiche abwählen. Siehe
+  [Übernahme aus Pi-hole und AdGuard](uebernahme.md).
 
-Das Login legst du in beiden Fällen zuerst an. Ein Backup bringt danach seine eigenen
-Konten mit.
+Das Login legst du in allen drei Fällen zuerst an. Ein Backup bringt danach seine eigenen
+Konten mit. Eine Übernahme bringt keine: sie liest nur Listen, Regeln und Geräte und
+ergänzt sie.
 
 ## Schritt 2 — Admin-Konto anlegen
 
@@ -39,8 +44,9 @@ Wähle **Benutzername** und **Passwort** (mindestens 8 Zeichen, unter **Passwort
 wiederholen** noch einmal eingegeben). Mit diesem Login meldest du dich künftig am
 Dashboard an. Bei einer frischen Einrichtung kannst du hier auch **Name dieser
 Node** ausfüllen (Standard: JustDNS); er erscheint oben in der Leiste und ist
-praktisch, wenn du mehrere betreibst. Es gibt keine Passwort-Wiederherstellung,
-verwahre es also sicher.
+praktisch, wenn du mehrere betreibst. Verwahre das Passwort sicher. Geht es verloren,
+setzt du es auf der Kommandozeile oder über eine Umgebungsvariable zurück, siehe
+[Passwort und MFA zurücksetzen](password-reset.md).
 
 Das Konto wird in dem Moment angelegt, in dem du diesen Schritt verlässt; seine
 Zugangsdaten lassen sich im Assistenten danach nicht mehr ändern.
@@ -57,7 +63,7 @@ zwischengespeichert wird:
 - **Tempo**: die schnellsten öffentlichen Upstream-Server und ein aggressiv warmgehaltener
   Cache.
 
-Das kannst du später unter [Einstellungen](settings.de.md) ändern.
+Das kannst du später unter [Einstellungen](settings.md) ändern.
 
 **Schritt 4: Fast geschafft.** Wähle unter **Protokolle aufbewahren**, wie viele Tage
 Verlauf behalten werden (7, 30, 90 oder 365), prüfe die Zusammenfassung (Node,
@@ -86,21 +92,21 @@ Neuinstallationen liefern das Dashboard sofort über HTTPS auf Port `9443` aus, 
 HTTP-Port `8080` leitet dorthin um. Das selbstsignierte Standard-Zertifikat löst beim
 ersten Aufruf eine Browserwarnung aus — einmal akzeptieren und weitermachen. Um die
 Warnung dauerhaft loszuwerden, lade ein vertrauenswürdiges Zertifikat hoch oder richte
-eines per [JustACME](justacme.de.md) auf der [Zertifikate](certificates.de.md)-Seite ein.
+eines per [JustACME](justacme.md) auf der [Zertifikate](certificates.md)-Seite ein.
 
 Wer lieber bei reinem HTTP bleibt, schaltet HTTPS und die Umleitung unter
 **System → Zertifikate → Dashboard über HTTPS** ab.
 
 ## Wie es weitergeht
 
-- Richte das DNS eines Geräts auf JustDNS und sieh die [Übersicht](overview.de.md)
+- Richte das DNS eines Geräts auf JustDNS und sieh die [Übersicht](overview.md)
   lebendig werden.
-- Benenne deine Geräte, damit das [Protokoll](query-log.de.md) in Klartext liest —
-  siehe [Geräte](devices.de.md).
+- Benenne deine Geräte, damit das [Protokoll](query-log.md) in Klartext liest —
+  siehe [Geräte](devices.md).
 - Stell global ein, was geblockt wird, und verfeinere es dann je Gerät oder Gruppe mit
-  [Richtlinien](policies.de.md).
+  [Richtlinien](policies.md).
 - Schütze dein Login mit einer Zwei-Faktor-Anmeldung (TOTP), siehe
-  [Benutzer, Rollen & Zwei-Faktor-Anmeldung](users-roles-mfa.de.md).
+  [Benutzer, Rollen & Zwei-Faktor-Anmeldung](users-roles-mfa.md).
 
 ---
 
@@ -118,6 +124,6 @@ Einstellungen und speichert sie mit nur den Feldern geändert zurück, die der A
 zeigt (Node-Name, Tempo-Profil, Protokoll-Aufbewahrung); auch der Server ändert nur
 die Felder, die ein Speichervorgang mitbringt, sodass unberührte Einstellungen ihre
 Vorgabewerte behalten. Das Tempo-Profil bildet auf einen Satz von Upstream-Servern ab; die
-Aufbewahrung ist das Fenster, auf das der [Protokoll](query-log.de.md)-Store kürzt.
+Aufbewahrung ist das Fenster, auf das der [Protokoll](query-log.md)-Store kürzt.
 Alles, was der Assistent schreibt, landet auf dem `/data`-Volume und übersteht so
 Image-Updates und Neustarts.
