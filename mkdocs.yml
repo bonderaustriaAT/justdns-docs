@@ -74,52 +74,56 @@ nav:
   - Start: index.md
   - Erste Schritte:
     - Installation: guides/installation.md
-    - Docker: guides/docker.md
+    - JustDNS in Docker: guides/docker.md
     - Raspberry Pi: guides/raspberry-pi.md
-    - Einrichtung: guides/setup.md
-    - Übersicht: guides/overview.md
+    - LXC ohne Docker: guides/lxc.md
+    - Ersteinrichtung: guides/setup.md
+    - Die Übersicht: guides/overview.md
     - Geräte: guides/devices.md
-  - DNS:
-    - Verschlüsseltes DNS: guides/encrypted-dns.md
-    - DNSSEC: guides/dnssec.md
-    - Rekursiver DNS: guides/recursive-dns.md
-    - Bedingtes Forwarding: guides/conditional-forwarding.md
-  - Schutz:
-    - Listen: guides/lists.md
-    - Phishing: guides/phishing.md
-    - Privacy & Tracker: guides/privacy-trackers.md
-    - Dienste sperren: guides/blocked-services.md
-    - Browser-Härtung: guides/browser-hardening.md
-    - Richtlinien: guides/policies.md
-    - Rewrites: guides/rewrites.md
-    - Zeitpläne: guides/schedules.md
-  - Module:
-    - JustZone (Lokale Zone): guides/justzone.md
-    - JustACME (Zertifikate): guides/justacme.md
-    - JustConnect (SSH): guides/justconnect.md
-    - JustConnect Scripts: guides/justconnect-scripts.md
-    - JustHome (Smart Home): guides/justhome.md
-    - JustPort (Reverse Proxy): guides/justport.md
-  - System:
-    - Einstellungen: guides/settings.md
-    - Benutzer & MFA: guides/users-roles-mfa.md
+    - Übernahme aus Pi-hole und AdGuard: guides/übernahme.md
+  - Sehen was passiert:
+    - Das Protokoll: guides/query-log.md
+    - Entscheidungs-Trace: guides/decision-trace.md
+    - Statistik: guides/stats.md
+    - Privatsphäre-Dashboard: guides/privacy-trackers.md
+    - Land und Netz (GeoIP): guides/geoip.md
+    - Weltkarte: guides/world-map.md
+    - Geplante Berichte: guides/reports.md
     - Zustand: guides/health.md
-    - Statistiken: guides/stats.md
-    - Metriken: guides/metrics.md
-    - Protokoll: guides/query-log.md
-    - System-Logs: guides/system-logs.md
-    - Benachrichtigungen: guides/notifications.md
-    - Updates: guides/updates.md
-    - Backup: guides/backup.md
+    - System und Diagnose: guides/system-logs.md
+    - Prometheus-Metriken: guides/metrics.md
+  - Filtern und schützen:
+    - Sperr- und Erlauben-Listen: guides/lists.md
+    - Erweiterte Adblock-Syntax: guides/extended-syntax.md
+    - Dienste sperren: guides/blocked-services.md
+    - Phishing-Schutz: guides/phishing.md
+    - Richtlinien je Gerät und Gruppe: guides/policies.md
+    - Zeitpläne: guides/schedules.md
+    - DNS-Rewrites: guides/rewrites.md
+    - Browser-Härtung: guides/browser-hardening.md
+  - DNS:
+    - Einstellungen: guides/settings.md
+    - Verschlüsseltes Client-DNS: guides/encrypted-dns.md
+    - DNSSEC-Validierung: guides/dnssec.md
+    - Rekursive Auflösung: guides/recursive-dns.md
+    - Conditional Forwarding: guides/conditional-forwarding.md
+  - Module:
+    - JustHome: guides/justhome.md
+    - JustPort: guides/justport.md
+    - JustZone: guides/justzone.md
+    - JustConnect: guides/justconnect.md
+    - JustConnect Scripts: guides/justconnect-scripts.md
+    - JustACME: guides/justacme.md
+    - JustDHCP: guides/dhcp.md
+  - Betrieb:
+    - Benutzer, Rollen und MFA: guides/users-roles-mfa.md
+    - Passwort und MFA zurücksetzen: guides/password-reset.md
     - Zertifikate: guides/certificates.md
-    - Verschlüsselung: guides/secrets-at-rest.md
+    - Verschlüsselung im Ruhezustand: guides/secrets-at-rest.md
+    - Benachrichtigungen: guides/notifications.md
+    - Aktualisieren: guides/updates.md
+    - Sicherung und Wiederherstellung: guides/backup.md
     - Hochverfügbarkeit: guides/high-availability.md
   - Integration:
     - Home Assistant: guides/home-assistant.md
-    - MCP: guides/mcp.md
-    - GeoIP & Weltkarte: guides/geoip.md
-    - Weltkarte: guides/world-map.md
-    - Raspberry Pi: guides/raspberry-pi.md
-    - Berichte: guides/reports.md
-    - Übernahme: guides/uebernahme.md
-    - Entscheidungs-Trace: guides/decision-trace.md
+    - MCP Connector: guides/mcp.md
