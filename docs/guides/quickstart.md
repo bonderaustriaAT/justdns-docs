@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Schnellstart
 
-*The English version of this guide is at [quickstart.en.md](/en/guides/quickstart/).*
+*The English version of this guide is at [quickstart.md](/en/guides/quickstart/).*
 
 In fünf Minuten von null zum laufenden DNS-Filter.
 

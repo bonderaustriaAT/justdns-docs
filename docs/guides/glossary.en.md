@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Glossary
 
-*The German version of this guide is at [glossar.md](/guides/glossar/).*
+*The German version of this guide is at [glossar.de.md](/guides/glossar/).*
 
 Technical terms used in the documentation and in the dashboard, briefly
 explained.

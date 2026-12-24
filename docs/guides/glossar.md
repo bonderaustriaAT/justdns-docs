@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Glossar
 
-*The English version of this guide is at [glossar.en.md](/en/guides/glossar/).*
+*The English version of this guide is at [glossary.md](/en/guides/glossary/).*
 
 Fachbegriffe, die in der Dokumentation und im Dashboard auftauchen, kurz
 erklärt.

@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # FAQ & troubleshooting
 
-*The German version of this guide is at [faq.md](/guides/faq/).*
+*The German version of this guide is at [faq.de.md](/guides/faq/).*
 
 ## General
 

@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # DNS am Gerät einstellen
 
-*The English version of this guide is at [dns-einrichten.en.md](/en/guides/dns-einrichten/).*
+*The English version of this guide is at [dns-setup.md](/en/guides/dns-setup/).*
 
 Damit JustDNS filtern kann, muss dein Gerät (oder dein Router) die
 DNS-Anfragen an JustDNS schicken. Ersetze `JUSTDNS-IP` überall durch die
