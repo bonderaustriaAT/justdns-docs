@@ -15,7 +15,7 @@ Neu hier? Beginne mit [Installation](guides/installation.md), dann [Ersteinricht
 | [Ersteinrichtung](guides/setup.md) | Der Einrichtungs-Assistent, dein Admin-Konto, das Anmelden |
 | [Die Übersicht](guides/overview.md) | Das Live-Dashboard: Zähler, Diagramm, aktivste Clients |
 | [Geräte](guides/devices.md) | Gib den Clients im Netzwerk sprechende Namen |
-| [Übernahme aus Pi-hole und AdGuard](guides/übernahme.md) | Listen, Regeln und Geräte aus einer vorhandenen Installation holen |
+| [Übernahme aus Pi-hole und AdGuard](guides/uebernahme.md) | Listen, Regeln und Geräte aus einer vorhandenen Installation holen |
 
 ## Sehen was passiert
 
@@ -66,6 +66,8 @@ Neu hier? Beginne mit [Installation](guides/installation.md), dann [Ersteinricht
 | [JustConnect Scripts](guides/justconnect-scripts.md) | Befehle auf mehreren Servern ausführen und vergleichen |
 | [JustACME](guides/justacme.md) | Zertifikate von Let's Encrypt oder ZeroSSL per DNS-01 |
 | [JustDHCP](guides/dhcp.md) | Eingebauter DHCPv4-Server mit mehreren Pools und Leases |
+| [JustGeo](guides/justgeo.md) | Anfragen und Antworten nach Land und ASN filtern |
+| [JustSpeed](guides/justspeed.md) | DNS-Geschwindigkeit messen und vergleichen |
 
 ## Betrieb
 
