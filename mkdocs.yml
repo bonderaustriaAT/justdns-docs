@@ -99,6 +99,10 @@ plugins:
             Hochverfügbarkeit: High availability
             Integration: Integration
             MCP Connector: MCP connector
+            Schnellstart: Quick start
+            DNS am Gerät einstellen: Setting up DNS on your devices
+            Häufige Fragen: FAQ & troubleshooting
+            Glossar: Glossary
             Hilfe: Help
 
 markdown_extensions:
@@ -124,6 +128,7 @@ extra:
 nav:
   - Start: index.md
   - Erste Schritte:
+    - Schnellstart: guides/quickstart.md
     - Installation: guides/installation.md
     - JustDNS in Docker: guides/docker.md
     - Raspberry Pi: guides/raspberry-pi.md
@@ -131,6 +136,7 @@ nav:
     - Ersteinrichtung: guides/setup.md
     - Die Übersicht: guides/overview.md
     - Geräte: guides/devices.md
+    - DNS am Gerät einstellen: guides/dns-einrichten.md
     - Übernahme aus Pi-hole und AdGuard: guides/uebernahme.md
   - Sehen was passiert:
     - Das Protokoll: guides/query-log.md
@@ -180,3 +186,6 @@ nav:
   - Integration:
     - Home Assistant: guides/home-assistant.md
     - MCP Connector: guides/mcp.md
+  - Hilfe:
+    - Häufige Fragen: guides/faq.md
+    - Glossar: guides/glossar.md
