@@ -122,7 +122,7 @@ Diese Bereiche werden nirgends gelesen und darum auch nicht gemeldet:
 |---|---|---|
 | Benutzer, Passwörter, Token | wird nie übernommen und nie gelesen | [Benutzer & Rollen](users-roles-mfa.md) |
 | DoH/DoT, Safe Search, Blockmodus, Cache | sind Einstellungen dieser Instanz | [Einstellungen](settings.md) |
-| DHCP-Server | JustDNS vergibt keine Adressen | im Router |
+| DHCP-Server | optional per [JustDHCP](dhcp.md) (Beta-Modul), sonst im Router | [JustDHCP](dhcp.md) oder Router |
 | Statistik und Protokoll | gehören zur alten Instanz | nichts |
 
 Diese einzelnen Posten stehen mit Grund im Bericht, Zeile für Zeile:
