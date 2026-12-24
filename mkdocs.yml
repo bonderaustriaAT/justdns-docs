@@ -49,6 +49,57 @@ plugins:
         - locale: en
           name: English
           build: true
+          nav_translations:
+            Start: Home
+            Erste Schritte: Getting started
+            Installation: Installation
+            JustDNS in Docker: JustDNS in Docker
+            Raspberry Pi: Raspberry Pi
+            LXC ohne Docker: LXC without Docker
+            Ersteinrichtung: First-run setup
+            Die Übersicht: The overview
+            Geräte: Devices
+            Übernahme aus Pi-hole und AdGuard: Import from Pi-hole and AdGuard
+            Sehen was passiert: See what happens
+            Das Protokoll: The query log
+            Entscheidungs-Trace: Decision trace
+            Statistik: Statistics
+            Privatsphäre-Dashboard: Privacy dashboard
+            Land und Netz (GeoIP): Country and network (GeoIP)
+            Weltkarte: World map
+            Geplante Berichte: Scheduled reports
+            Zustand: Health
+            System und Diagnose: System and diagnostics
+            Prometheus-Metriken: Prometheus metrics
+            Filtern und schützen: Filter and protect
+            Sperr- und Erlauben-Listen: Block and allow lists
+            Erweiterte Adblock-Syntax: Extended adblock syntax
+            Dienste sperren: Blocked services
+            Phishing-Schutz: Phishing protection
+            Richtlinien je Gerät und Gruppe: Per-device and per-group policies
+            Zeitpläne: Schedules
+            DNS-Rewrites: DNS rewrites
+            Browser-Härtung: Browser hardening
+            DNS: DNS
+            Einstellungen: Settings
+            Verschlüsseltes Client-DNS: Encrypted client DNS
+            DNSSEC-Validierung: DNSSEC validation
+            Rekursive Auflösung: Recursive resolution
+            Conditional Forwarding: Conditional forwarding
+            Module: Modules
+            JustConnect Scripts: JustConnect scripts
+            Betrieb: Operations
+            Benutzer, Rollen und MFA: Users, roles and MFA
+            Passwort und MFA zurücksetzen: Reset password and MFA
+            Zertifikate: Certificates
+            Verschlüsselung im Ruhezustand: Encryption at rest
+            Benachrichtigungen: Notifications
+            Aktualisieren: Updates
+            Sicherung und Wiederherstellung: Backup and restore
+            Hochverfügbarkeit: High availability
+            Integration: Integration
+            MCP Connector: MCP connector
+            Hilfe: Help
 
 markdown_extensions:
   - admonition
@@ -80,7 +131,7 @@ nav:
     - Ersteinrichtung: guides/setup.md
     - Die Übersicht: guides/overview.md
     - Geräte: guides/devices.md
-    - Übernahme aus Pi-hole und AdGuard: guides/übernahme.md
+    - Übernahme aus Pi-hole und AdGuard: guides/uebernahme.md
   - Sehen was passiert:
     - Das Protokoll: guides/query-log.md
     - Entscheidungs-Trace: guides/decision-trace.md
@@ -115,6 +166,8 @@ nav:
     - JustConnect Scripts: guides/justconnect-scripts.md
     - JustACME: guides/justacme.md
     - JustDHCP: guides/dhcp.md
+    - JustGeo: guides/justgeo.md
+    - JustSpeed: guides/justspeed.md
   - Betrieb:
     - Benutzer, Rollen und MFA: guides/users-roles-mfa.md
     - Passwort und MFA zurücksetzen: guides/password-reset.md
