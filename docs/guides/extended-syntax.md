@@ -5,6 +5,10 @@
 JustDNS unterstützt neben den drei Grundformaten (Domain, Hosts-Datei,
 `||domain^`) auch erweiterte Adblock-Regeln mit Optionen.
 
+Diese Regeln gelten in **abonnierten Blocklisten**. Eigene Listen, die du von
+Hand pflegst, nehmen nur Namen auf; eine Zeile mit Optionen wird dort beim
+Eintragen abgelehnt.
+
 ## Unterstützte Optionen
 
 ### `$important`
@@ -68,8 +72,16 @@ Optionen lassen sich kombinieren:
 
 ## Nicht unterstützt (Browser-Level)
 
-Folgende Optionen ergeben auf DNS-Ebene keinen Sinn und werden ignoriert:
+Zeilen mit folgenden Optionen werden ganz uebersprungen, nicht nur die Option
+selbst. Eine Regel, die JustDNS nicht vollstaendig umsetzen kann, wirkt sonst
+breiter als sie geschrieben ist:
 
 - Kosmetische Filter (`##`, `#@#`)
 - `$script`, `$image`, `$third-party` (HTTP-Level)
 - Pfad-basierte Regeln (DNS loest nur Domains auf)
+- `$client`, `$ctag`: Eingrenzung auf einzelne Geraete oder Gruppen
+- Freie Regex (`/muster/`)
+
+Ebenfalls uebersprungen werden Regeln mit einem unbekannten Record-Typ
+(`$dnstype=BOGUS`), mit gemischter Schreibweise (`$dnstype=A|~AAAA`) und mit
+einem `$denyallow`-Wert, der kein Domainname ist.
