@@ -5,10 +5,6 @@
 JustDNS unterstützt neben den drei Grundformaten (Domain, Hosts-Datei,
 `||domain^`) auch erweiterte Adblock-Regeln mit Optionen.
 
-Diese Regeln gelten in **abonnierten Blocklisten**. Eigene Listen, die du von
-Hand pflegst, nehmen nur Namen auf; eine Zeile mit Optionen wird dort beim
-Eintragen abgelehnt.
-
 ## Unterstützte Optionen
 
 ### `$important`
